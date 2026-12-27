@@ -105,10 +105,12 @@ function openMap(){
  title.textContent=(i+1)+'　'+s.alias;sub.textContent=s.name;mark.textContent=s===local?'当前':visited.has(s.id)?'✓':'↗'
  b.append(title,sub,mark);b.onclick=()=>jump(s);nav.append(b)
  })
- if(local)for(const p of local.works){
+ for(const s of systems)for(const p of s.works){
+ if(p.type!=='page'&&s!==local)continue
  const b=document.createElement('button')
- b.textContent='↳ '+local.alias+'　·　'+p.title
- b.onclick=()=>{atlas.close();approach(p)};nav.append(b)
+ b.textContent='✦ '+s.alias+'　·　'+p.title
+ b.className='destination';b.style.setProperty('--tone',s.color)
+ b.onclick=()=>{atlas.close();if(p.type==='page')openWork(p);else approach(p)};nav.prepend(b)
  }
  show(atlas);drawMap()
 }
@@ -171,6 +173,9 @@ work.onclose=()=>{
 }
 function openWork(p){
  halt()
+ if(p.type==='page'&&p.src===p.id+'/index.html'){
+ location.assign(p.src);return
+ }
  const box=$('#work section')
  $('#work h2').textContent=p.title
  box.replaceChildren()
@@ -291,8 +296,14 @@ function paint(t){
  if(cx<0||cx>W||cy<0||cy>H)pointer(cx,cy,local.color)
  for(const p of local.works){
  const [x,y]=position(p)
- flare(g,x,y,43,local.color);ring(x,y,20,local.color)
- label(x,y+39,p.title,'white')
+ flare(g,x,y,51,local.color)
+ g.save();g.translate(x,y);g.rotate(-.35)
+ const planet=g.createRadialGradient(-6,-8,1,0,0,17)
+ planet.addColorStop(0,'#fff9ec');planet.addColorStop(.35,'#ffbf87')
+ planet.addColorStop(.76,'#cc6c78');planet.addColorStop(1,'#442146')
+ g.fillStyle=planet;g.beginPath();g.arc(0,0,16,0,tau);g.fill()
+ g.strokeStyle='#ffdfb5';g.lineWidth=1.5;g.beginPath();g.ellipse(0,0,26,7,0,-.55,3.7);g.stroke();g.restore()
+ label(clamp(x,86,W-86),y+39,p.title,'white',W<500?12:14)
  }
  if(pulse&&!reduced&&now-pulse.start<2){
  const [x,y]=position(pulse)
@@ -305,6 +316,7 @@ function paint(t){
  if(x<0||x>W||y<0||y>H){pointer(x,y,s.color);continue}
  galaxy(g,s,x,y,r,t,s===nearest)
  label(x,y+.67*r+14,(visited.has(s.id)?'✓ ':'')+s.alias,s.color,W<600?14:18)
+ if(s.works.length)label(x,y+.67*r+(W>=900&&H>620?57:34),'✦ '+s.works.length+' 件作品',s.color,12)
  if(W>=900&&H>620)label(x,y+.67*r+36,s.name,'#cfddf1',13)
  }
  }
@@ -349,7 +361,7 @@ function tick(dt){
  write('#hud span',['I    内环','II   中环','III  外环'].map((s,i)=>(set?.has(i)?'◆ ':'◇ ')+s).join('\n'))
  }
  write('#mode',local?['内环','中环','外环'][d<420?0:d<770?1:2]+'　/　'+(scanned.get(local.id)?.size||0)+' OF 3':'DEEP SPACE　 /　'+visited.size+' OF '+systems.length)
- write('#guide',local?'自由巡航　·　扫描内环、中环与外环':W<760?'摇杆驾驶　·　轻触星系跃迁':'WASD 驾驶　·　点击星系跃迁　·　滚轮调焦')
+ write('#guide',local?(target?'轻触行星或按 E 前往作品':'自由巡航　·　扫描内环、中环与外环'):W<760?'摇杆驾驶　·　轻触星系跃迁':'WASD 驾驶　·　点击星系跃迁　·　滚轮调焦')
  write('#action',goal?'取消航行':local?target?'前往作品':'选择星系':'跃迁 · '+nearest.alias)
  paint(reduced?0:now)
 }

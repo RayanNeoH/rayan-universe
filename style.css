@@ -78,3 +78,5 @@ nav em{margin-left:auto;color:var(--tone);font-style:normal}
 #notice{width:max-content}
 @media(max-width:440px){#notice{padding:4px 10px}}
 @media(max-height:530px){#notice{top:auto;bottom:4%}}
+
+nav .destination{color:var(--tone);background:#ffbc7712;border:1px solid #ffbd784d;border-radius:12px;padding:12px;justify-content:center;font-size:14px}

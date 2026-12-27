@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>给未来的自己发射一颗星 · Rayan’s Universe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="skyline" aria-hidden="true"></canvas>
+<header><b>✧　<span>RAYAN’S UNIVERSE</span></b><div>
+<button id="clear">清除</button><button id="pause">暂停</button><button id="motion" aria-pressed="false">减弱动态</button><button id="sound" aria-pressed="false">音乐 关</button><input type="range" hidden id="volume" aria-label="音乐音量" min="0" max="100" step="1" value="63" autocomplete="off">
+</div></header>
+<main>
+<section id="title"><a class="home" href="../index.html">← 回宇宙</a>
+<div class="copy"><small>FUTURE STAR　 /　 2026 — 2027</small>
+<h1>给未来的自己<br>发射一颗星</h1>
+<p>一次辞旧迎新的星际冥想 · 按自己的节奏来</p></div>
+<div class="bottom"><button id="begin" class="primary">启航　↗</button>
+<aside>右上角开启音乐　·　所有书写都可以留白</aside></div>
+</section>
+<section id="launch" hidden><div class="top"><small>地球轨道　 /　 2026</small><h2 id="call" aria-live="polite">离开这一年以前，</h2></div><div class="bottom"><button id="skip">跳过序章　→</button></div></section>
+<section id="flight" hidden>
+<div class="top"><small>03　 /　 启程</small><h2>明年，想带着什么前行？</h2>
+<p id="guide" aria-live="polite">轻触碎片，带走一至三枚</p></div>
+<div id="crystals"></div>
+<div class="bottom"><div id="picked" role="status"><span></span><button hidden id="undo" aria-label="撤回上一枚记忆">↶ 撤回</button></div><button id="proceed" hidden>就这样出发　→</button>
+<aside id="controls">拖动或方向键驾驶　·　数字 1–6 导航</aside></div></section>
+<section id="cross" hidden><div class="bottom"><small>2026　 /　 12.31　 /　 23:59</small><h2>把这一年，折进一束光。</h2></div></section>
+<section id="archive" hidden>
+<div class="top"><small>01　 /　 回望 2026</small><h2>这一年，想记住哪一刻？</h2><div id="threads"></div></div>
+<div class="bottom"><input id="moment" type="text" maxlength="42" placeholder="那天，我……" aria-label="记下那一幕，或让碎片替你记住" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">
+<input id="gain" type="text" maxlength="30" placeholder="它给我留下了什么？" aria-label="它给我留下了什么" autocomplete="off" autocorrect="off" spellcheck="false"><aside>选填 · 只在本页停留，公开版不含你的文字</aside>
+<button class="primary" id="seal">收好这一刻　→</button></div></section>
+<section id="letting" hidden><div class="top"><small>02　 /　 放下</small><h2>有什么，可以暂时放一放？</h2><p id="soft">不必说清楚。也可以只在心里想一想。</p></div>
+<div class="bottom"><input id="leave" maxlength="42" type="text" aria-label="想放下的事" placeholder="留在 2026 的牵挂（选填）" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<aside>松开后立即清除，不进入任何明信片。</aside><button class="primary" id="letgo">让它散去</button><button id="pass">跳过</button></div></section>
+<section id="course" hidden>
+<div class="top"><small>03　 /　 给 2027</small><h2>下一段航程，想去哪里？</h2></div>
+<div class="bottom">
+<div class="row routes" role="group" aria-label="选择未来航向"><button aria-pressed="true">向未知</button><button aria-pressed="false">向内心</button><button aria-pressed="false">向彼此</button></div>
+<p id="bearing"></p>
+<input id="wish" type="text" maxlength="42" placeholder="写下一个小行动，或一句愿望" aria-label="写给 2027 的自己（选填）" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">
+<aside>只留在本页内存，默认不写入明信片。</aside>
+<button class="primary" id="lock">封存信号　→</button></div>
+</section>
+<section id="ignite" hidden><div class="top"><small>2027　 /　 FIRST LIGHT</small><h2 id="prompt">让你的记忆，成为引力。</h2><div id="ink"></div></div>
+<div class="bottom">
+<button id="hold" class="primary">按住聚星</button>
+<p id="holdHint" role="status">按住按钮或空格，星核变亮后松开</p>
+<button id="easy">改用两次点击</button></div></section>
+<section id="birth" hidden><div class="bottom"><small id="year">2027</small><h2 id="blessing">你不必照亮整个宇宙。<br>照亮下一段航程，就够了。</h2></div></section>
+<section id="finale" hidden>
+<article><small id="number"></small><h2 id="starname"></h2>
+<button id="rename">为这颗星命名　✎</button>
+<div id="cargo"></div>
+<div class="letter"><small>2026　/　我带走的那一刻</small><p id="past"></p>
+<p id="gainText"></p><small id="destination"></small><p id="reply"></p><aside id="ending"></aside></div>
+<div class="row"><button class="primary" id="preview">预览明信片</button><button id="invite">邀请朋友</button></div>
+<div class="row"><button id="again">重新开始</button><button id="finish">结束并清除</button><a class="home" href="../index.html">回宇宙 ↗</a></div>
+<aside>只有你主动下载的明信片会留在自己的设备上，其余反思不保存。</aside><aside id="feedback" role="status"></aside></article></section>
+</main><button id="fast" hidden>跳过过场 →</button><dialog id="confirm"><h2>清除本次书写，重新开始？</h2><button id="wipe">清除并返回</button><button class="close" aria-label="取消">×</button></dialog>
+<dialog id="naming"><h2>叫什么名字，会让你想起那一天？</h2><input id="alias" type="text" maxlength="12" placeholder="星名或昵称，留空恢复默认" aria-label="星名或昵称，留空恢复默认" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"><aside>仅在本页和自选私人明信片里出现</aside><button id="apply" class="primary">点亮星名</button><button class="close" aria-label="取消">×</button></dialog>
+<dialog id="card"><small id="edition">公开版</small><button class="close" aria-label="关闭明信片">×</button>
+<img alt="星际明信片预览"><label hidden><input type="checkbox" id="consent" autocomplete="off">私人版 · 包含自定星名、回忆和愿望</label>
+<button id="export" class="primary">下载 PNG</button><aside>若浏览器未下载，请长按上图保存。</aside></dialog>
+<dialog id="share"><button class="close" aria-label="关闭邀请">×</button><h2>寄给另一个人</h2>
+<p id="shareTip"></p><textarea readonly aria-label="邀请文字"></textarea><button class="primary" id="copy">复制邀请</button><aside id="copied" role="status"></aside></dialog>
+<script src="sky.js"></script><script src="art.js"></script><script src="score.js"></script><script src="space.js"></script><script src="game.js"></script>
+</body></html>
