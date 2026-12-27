@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Rayan’s Universe · 深空漫游</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="space" tabindex="0" aria-label="深空漫游。方向键驾驶，M 打开星图，数字键选择星系，Esc 返航。"></canvas>
+<header>
+<div><small>✧　RAYAN NEO　 /　DEEP SPACE</small><h1>Rayan’s Universe</h1></div>
+<div class="actions"><button id="help" aria-label="驾驶指南">?</button><button id="chart">✧　星图 <kbd>M</kbd></button></div>
+</header>
+<div id="local" hidden><button id="back">← 返航</button><span id="theme"></span></div>
+<button id="radar" hidden aria-label="轨道雷达，前往下一个未扫描区域"><canvas></canvas></button>
+<div id="hud" hidden><strong></strong><span></span></div>
+<div id="notice" role="status"></div>
+<div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="center" aria-label="返回当前区域中心并重置视角">◎</button><button id="minus" aria-label="缩小">−</button></div>
+<div id="stick" aria-label="触摸摇杆"><div></div></div>
+<footer>
+<div id="readout"><small id="mode"></small><div id="speed"></div><div class="meter"><i></i></div></div>
+<div id="guide"></div>
+<div class="actions"><button id="scan">扫描 <kbd>Q</kbd></button><button id="action"></button></div>
+</footer>
+<dialog id="atlas"><div class="title"><h2>宇宙星图</h2><button aria-label="关闭" data-close>×</button></div>
+<small id="progress"></small><canvas id="map" aria-label="星系位置，下方提供等效按钮"></canvas><nav></nav></dialog>
+<dialog id="manual"><div class="title"><h2>驾驶指南</h2><button aria-label="关闭" data-close>×</button></div>
+<p>拖动摇杆、按方向键或 WASD 驾驶。点空白处定向飞行，手动转向可接管。按住 Shift 加速，空格刹车。</p>
+<p>点击星系、按 1–5 或在星图选址跃迁。E 进入最近星系。进入后扫描空轨道。点击左侧雷达自动前往下一个未扫描区域，到达后按 Q 扫描。有作品的星系可用 E 接近作品。</p>
+<p>滚轮或 ＋ / − 调整镜头，◎ 或 R 回到中心。Q 扫描，M 星图，Esc 取消航行或返航。</p>
+<button id="motion" aria-pressed="false"></button></dialog>
+<dialog id="work"><div class="title"><h2></h2><button aria-label="关闭" data-close>×</button></div><section></section></dialog>
+<script src="registry.js"></script><script src="render.js"></script><script src="app.js"></script>
+</body></html>
