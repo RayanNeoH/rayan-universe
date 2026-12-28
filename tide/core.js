@@ -180,7 +180,11 @@ class Sea {
   let umax=0
   for(let j=0;j<2*m;j+=2)umax=Math.max(umax,Math.abs(uv[j])+Math.abs(uv[j+1]))
   this.umax=umax
-  this.adv(q,c,nl[0],nl[1]);if(b)this.adv(b,null,nl[2],null)
+  // A precisely absent tracer must stay absent. A packed transform can leak roundoff from q.
+  if(c[0]===0&&!c.some(Boolean)){
+   this.dc.fill(0);nl[1].fill(0);this.adv(q,null,nl[0],null)
+  }else this.adv(q,c,nl[0],nl[1])
+  if(b)this.adv(b,null,nl[2],null)
   const beta=cfg.model==='QG'?cfg.beta:0
   let loss=0,zloss=0,vloss=0
   for(let t=0;t<ids.length;t++){
@@ -279,16 +283,17 @@ class Sea {
    pair[j]=q[j]-c[j+1];pair[j+1]=q[j+1]+c[j]
   }
   fft.run(pair,true)
+  const noInk=!c.some(Boolean),noActive=!q.some(Boolean),noBuoy=!b||!b.some(Boolean)
   let ke=0,zz=0,dc=0
   for(let i=0;i<m;i++){
    const j=2*i
    front[i]=Math.sqrt(this.dc[j]**2+this.dc[j+1]**2)
-   scalar[i]=pair[j];dye[i]=pair[j+1];u[i]=uv[j];v[i]=uv[j+1]
+   scalar[i]=noActive?0:pair[j];dye[i]=noInk?0:pair[j+1];u[i]=uv[j];v[i]=uv[j+1]
    ke+=.5*(uv[j]**2+uv[j+1]**2)/m;zz+=.5*pair[j]**2/m;dc+=.5*(pair[j+1]-c[0])**2/m
    pair[j]=q[j]*k2[i]*inv[i]-(b?b[j+1]:0);pair[j+1]=q[j+1]*k2[i]*inv[i]+(b?b[j]:0)
   }
   fft.run(pair,true)
-  for(let i=0;i<m;i++){vort[i]=pair[2*i];buoy[i]=b?pair[2*i+1]:0}
+  for(let i=0;i<m;i++){vort[i]=noActive?0:pair[2*i];buoy[i]=noBuoy?0:pair[2*i+1]}
   // Read-only streamfunction diagnostic from the same active Fourier field.
   for(let i=0;i<m;i++){pair[2*i]=-q[2*i]*inv[i];pair[2*i+1]=-q[2*i+1]*inv[i]}
   fft.run(pair,true)

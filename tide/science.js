@@ -93,6 +93,8 @@ function diagnostics(){
   $('#graphs').ontoggle=()=>{if(frame&&page==='science')diagnostics()}
   $('#graphs').insertAdjacentHTML('beforebegin','<details><summary>这些数值代表什么？</summary><p>'+l1+'用 '+e+' 表示。'+z+' 是'+l2+'。染料 V 衡量颜色分布有多不均匀。均方根速度反映整片水流动的快慢。</p><p>数据来自当前无量纲模拟。鼠标移入画面可读格点编号和对应的观察量。</p></details>')
  }
+ const pen=records.at(-1)
+ $('#lastStamp').textContent=(pen?'最近一次采样 · 第 '+pen.i+' 步，r = '+num(pen.r)+'，s = '+num(pen.s)+'，d = '+num(pen.dye):'尚未落笔')+'。累计笔触 Δ'+e+' = '+num(d.added)+'，Δ'+z+' = '+num(d.addedZ)+'，ΔV = '+num(d.addedV)
  const mean=windowed?timeMean():null
  const spectra=mean||d
  $('#mean').setAttribute('aria-pressed',String(windowed))

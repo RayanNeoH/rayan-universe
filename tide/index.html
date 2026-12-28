@@ -29,6 +29,9 @@
 <aside>
 <div id="studio">
 <div id="flow">
+<div id="sourceRow" role="group" aria-label="从哪片水开始">
+<button id="still" aria-pressed="false">从零开始 · 静水</button><button id="starts" aria-haspopup="dialog">选起点 · 5 种 ▾</button>
+</div>
 <div id="direction" role="status" aria-live="polite" aria-atomic="true">
 <div id="folio"><span id="stage"></span><i></i></div><h1 id="prompt"></h1><p id="hint"></p></div>
 <div id="tray"></div><div id="actions"></div>
@@ -38,10 +41,13 @@
 <div class="lineTitle"><h3>选择笔触</h3><span id="brushInfo"></span></div>
 <div class="stroke"><button data-sign="1" aria-pressed="true"></button><button data-sign="-1"></button><button data-sign="0"></button></div>
 <p id="impact"></p>
+<details id="drop"><summary>一笔下去，水里发生了什么？</summary>
+<p>像一只手轻轻打旋，另一只手滴墨。两种效果都从笔尖向外柔和减弱，拖动会沿路落下很多次。它们可以独立调节，不会增减水量。</p>
+<p>水流搬运染料，扩散让边缘变柔和。染料不反过来推水。没有墨，也能在「看旋转方向」里看到旋涡。涡量图用颜色标数值，和墨水是两回事。</p></details>
 <details id="brushTools"><summary>调笔的粗细、力度和染料</summary>
-<label class="slider">笔幅<input type="range" id="radius" min=".10" max=".65" step=".01" value=".26"><output></output></label>
-<label class="slider">力度<input type="range" id="force" min="0" max="4" step=".05" value="1.15"><output></output></label>
-<label class="slider">染料<input type="range" id="dye" min="-2" max="2" step=".05" value=".9"><output></output></label>
+<label class="slider">笔幅<input type="range" id="radius" min=".08" max="1" step=".01" value=".26"><output></output></label>
+<label class="slider">力度<input type="range" id="force" min="0" max="10" step=".05" value="1.15"><output></output></label>
+<label class="slider">染料<input type="range" id="dye" min="-5" max="5" step=".05" value=".9"><output></output></label>
 <p>笔幅越大，影响越宽。力度决定搅动强弱。染料调到零只搅水，负值会降低当地的染料浓度。</p></details>
 </div>
 <div id="lens"><label for="field">看水怎么流</label><select id="field" aria-describedby="meaning"></select></div><p id="meaning"></p>

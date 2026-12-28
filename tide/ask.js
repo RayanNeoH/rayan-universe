@@ -48,6 +48,10 @@ function explain(raw){
  'Π'+symbol+' = −Σₘ₌₁…'+i+' T'+name+'(m)。T 是壳内平流贡献，排除笔触、扩散、拖曳和线性波。'+norm]}
  return [title,ctx+'\n这是第 '+i+' 壳的'+names[ix]+'之和。'+band+'它不代表总量、累计值或第 '+i+' 步。'+extra+(v>0&&v<1e-14?'读数极小，可能来自舍入误差。':''),length+'\n'+norm+'\n双对数图只画正值，纵轴表示壳和，不除以壳中模式数。']
  }
+ const pen=brushState(),active={NS:'涡量 ω',QG:'位涡异常 q',SQG:'表面浮力 θ',B:'剖面涡量 ω'}[m]
+ if(/静水|从零|空白|选起点|初值选择|新画|blank/.test(q))return ['从零画一片水','在画室点「从零开始 · 静水」。速度、'+active+'、染料'+(m==='B'?'和浮力扰动':'')+'都从零开始。只滴墨时没有水流，墨迹只会扩散。','选起点可看五种实际初态。默认双涡，当前起点是「'+labels[settings.preset]+'」。有作品时切换需确认，先保存实验记录可供恢复。']
+ if(!/注入率|能量.*负|笔.*能量/.test(q)&&/落笔|笔触|搅动|滴墨|墨水|染料|脉冲|冲量|笔幅|力度|只搅水|笔锋|高斯|brush|impulse|dye|涡度变|水量/.test(q))return ['一笔 · 搅水和滴墨','笔尖同时给'+active+'和染料各一个高斯冲量。两者可以单独调。墨水被水流带走，也会扩散，不会推水或增加水量。'+(m==='B'?'笔不直接改变浮力 b。':'')+'当前笔幅 r = '+num(pen.r)+'，搅动 s = '+num(pen.s)+'，染料 d = '+num(pen.d)+'。','δa = s P(G − 〈G〉)，δC = d P G。G 是周期高斯，P 保留每方向 |pᵢ| < n/3 的波数。'+(m==='SQG'?'s = ±力度 × 0.75r。':'')+'只搅水时可看涡量或速度。实验室「一笔怎样改变方程与能量？」显示上次实际冲量与累计收支。']
+ if(/能量.*负|注入率|能量增量|反向搅|笔.*能量|Δe/i.test(q))return ['逆着水流搅，可能让它慢下来','对每个笔尖采样点分别计算落笔后的量减去落笔前的量。原流场与这次冲量可以抵消，增量有正有负。','动能改变量 ΔKE = 〈u·δu〉 + ½〈|δu|²〉。累计改变量不等于注入率。QG 与 SQG 用各自的反演权重。']
  const classic=/罗斯贝|rossby/.test(q)?'rossby':/内波/.test(q)?'wave':/双锋/.test(q)?'fronts':/剪切/.test(q)?'jet':/方格|taylor/.test(q)?'taylor':null
  if(classic)return classics[classic].slice(1)
  const model=/sqg/.test(q)?'SQG':/qg/.test(q)?'QG':/boussinesq|布辛/.test(q)?'B':/\bns\b/.test(q)?'NS':m
@@ -58,7 +62,7 @@ function explain(raw){
  [/初始|初态|经典|preset/,'从经典实验开始','点实验室「经典实验」可换初态，会从 t = 0 重算。可继续问方格涡、剪切带、罗斯贝波、双锋、内波。','选好后展开初始场与参数。想保存当前实验请先导出记录。'],
  [/rossby数|froude|ro是什么|fr是什么|bu是什么|ro$|fr$|bu$|罗斯比|弗劳德|burger|无量纲|rofr|ro、|re$|雷诺/,'旋转、分层和惯性','Ro = U/(|f|L)，Fr = U/(NH)，Bu = (NH/(|f|L))²。小 Ro 表示旋转重要，小 Fr 表示分层约束强。','U 是特征速度，L、H 是水平和垂向尺度，f 为科氏参数，N 为浮力频率。图鉴采用示例值，不能从图像反推。实验室用 rms 速度，L = H = 1，Re = UL/ν。SQG 显示 Peθ，垂直模型显示 Fr，没有指定 f 就不报 Ro。'],
  [/旋度|涡量|涡度|速度|流函数|vorticity|velocity|拟涡|螺旋/,'旋度如何读','水平 u = (−ψᵧ, ψₓ)，涡量 ω = ∂ₓv − ∂ᵧu = Δψ，是旋度的法向分量。速度大小是 √(u²+v²)。','垂直剖面用 z 代 y，按剖面约定记 ω。NS 拟涡能 Z = ½〈ω²〉。平面模型无法重建三维螺旋度。'],
- [/模型|控制方程|公式|方程|qg|ns$|boussinesq|布辛|model/ ,Models[model],theory[model][6],terms[model][2]+'。D/Dt = ∂t + u·∇，F 为笔触，DC/Dt = κΔC。'+theory[model][5]],
+ [/模型|控制方程|公式|方程|qg|ns$|boussinesq|布辛|model/ ,Models[model],theory[model][6],terms[model][2]+'。D/Dt = ∂t + u·∇，F 代表离散冲量，笔触之间为零，DC/Dt = κΔC。'+theory[model][5]],
  [/收支|误差|耗散|残差|parseval/,'看数值能否对账','收支残差 = 当前量 − 初值 − 笔触增量 + 累计耗散 − 额外源。垂直剖面 Z 另扣浮力源。','Parseval 误差比较物理域与频域的二次量。误差小不能保证分辨率足够。'],
  [/网格|步长|参数|拖曳|黏|粘|扩散|cfl|ν|κ|α|β|ld|dt/,'改变细节的参数','ν 扩散活跃量，κ 扩散染料和垂直模型浮力，α 为线性拖曳。β 和 Ld 是 QG 位涡梯度和变形半径。','周期网格用伪谱法与自适应 RK3 步进。Δt 上限越小，通常越慢。应用新参数会重置实验。'],
  [/距离|对照|名画|相似|星夜|distance|比较/,'距离越小，画面统计越接近','0 表示所比较分布相同，1 表示完全不重叠。不能换算成相似百分比，也无法证明画里存在真实湍流。','亮度尺度、边缘方向、转角、强度和颜色直方图的半绝对差和，按 32%、22%、16%、16%、14% 加权。亮度谱不同于速度能谱。'],
@@ -94,7 +98,7 @@ function openAsk(topic){
  clear()
  const {keys,k,f,h}=read(),name=keys[['e','z','cs'].indexOf(f)]+'('+k+')'
  const pair=[name,(h==='p'?'Π ':'T ')+name]
- const topics=page==='science'?[...pair,'波数'+k+'多大','灰区','虚线','平均','控制方程','初态','参数','收支','Ro'] :page==='studio'?['怎么搅动','暂停','换色','保存','恢复 JSON','跨区']:['比较距离','借色','地球','太空','Ro','模型']
+ const topics=page==='science'?[...pair,'波数'+k+'多大','灰区','虚线','平均','控制方程','落笔','初态','参数','收支','Ro'] :page==='studio'?['从零开始','落笔','暂停','换色','保存','恢复 JSON','跨区']:['比较距离','借色','地球','太空','Ro','模型']
  chips.replaceChildren()
  for(const item of topics){
  const b=document.createElement('button');b.textContent=item;b.onclick=()=>{input.value='';answer(item)};chips.append(b)

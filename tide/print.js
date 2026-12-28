@@ -80,7 +80,7 @@ function tile(ctx,s,field,palette,x0,y0,width,artistic=true){
     out[idx++]=table[p]+.7*v+off;out[idx++]=table[p+1]+1.15*v+off;out[idx++]=table[p+2]+1.25*v+off;out[idx++]=255
     continue
    }
-   const grain=artistic?lines[h]+(seed>>23)*.019:0
+   const grain=artistic&&!(s.cfg.preset==='blank'&&s.D.V===0)?lines[h]+(seed>>23)*.019:0
    out[idx++]=table[p]+grain;out[idx++]=table[p+1]+grain;out[idx++]=table[p+2]+grain;out[idx++]=255
   }
  }

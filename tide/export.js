@@ -59,7 +59,7 @@ function validate(raw){
  const cfg=Ocean.safeOptions(raw.cfg)
  let last=0
  const events=raw.events.map(({i,x,y,r,s,dye})=>{
-  if(!Number.isInteger(i)||i<last||i>raw.end||![x,y,r,s,dye].every(Number.isFinite)||x<0||x>1||y<0||y>1||r<.1||r>.65||Math.abs(s)>4||Math.abs(dye)>2)throw Error('笔触超出范围')
+  if(!Number.isInteger(i)||i<last||i>raw.end||![x,y,r,s,dye].every(Number.isFinite)||x<0||x>1||y<0||y>1||r<.08||r>1||Math.abs(s)>10||Math.abs(dye)>5)throw Error('笔触超出范围')
   last=i;return {i,x,y,r,s,dye}
  })
  let look=null

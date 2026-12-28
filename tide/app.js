@@ -3,7 +3,7 @@ const $all=q=>Array.from(document.querySelectorAll(q))
 const art=$('#art'),ctx=art.getContext('2d',{alpha:false})
 const settings={...Ocean.defaults}
 let frame=null,busy=false,playing=true,worker,queue=[],records=[],palette=0,view='dye',sign=1,page='studio',solo=false
-let timer,runId=0,manual=0,replay=null,brush=null,cursor=[.5,.5],notice=0,frameCount=0,fpsAt=0,lastDispatch=0,lastDraw=0
+let protectSource=false;let timer,runId=0,manual=0,replay=null,brush=null,cursor=[.5,.5],notice=0,frameCount=0,fpsAt=0,lastDispatch=0,lastDraw=0
 const labels={taylor:'方格涡',rossby:'罗斯贝波',fronts:'浮力双锋',twin:'双涡织流',gyre:'群涡',jet:'剪切急流',wave:'内波',blank:'静水'}
 function options(obj){return Object.entries(obj).map(([key,v])=>'<option value="'+key+'">'+v+'</option>').join('')}
 function note(s){clearTimeout(notice);$('#toast').textContent=s;$('#toast').hidden=false;notice=setTimeout(()=>$('#toast').hidden=true,3500)}
@@ -25,6 +25,7 @@ function play(on){
 }
 function start(config=settings,trace=null,resume=null){
  window.dispatchEvent(new Event('atelier-new'))
+ protectSource=!!(trace||resume)
  const cfg=Ocean.safeOptions(config)
  Object.assign(settings,cfg)
  painted=false;brush=null;worker?.terminate();const id=++runId
@@ -52,6 +53,7 @@ function start(config=settings,trace=null,resume=null){
 }
 function pump(){
  if(!frame||busy||!worker||document.hidden||$('#sheet').open)return
+ if(page==='studio'&&settings.preset==='blank'&&!manual&&!records.length&&!queue.length&&!replay&&!frame.D.steps)return
  let count=manual?1:playing?1:0
  if(replay&&playing)count=12
  const events=[]
@@ -97,6 +99,8 @@ function animate(ms){
 }
 function sync(){
  const {model,preset,seed}=settings
+ $('#still').setAttribute('aria-pressed',String(preset==='blank'))
+ $('#starts').textContent='选起点 · 5 种 ▾'
  $('#model').value=model;$('#seed').value=seed
  $('#preset').innerHTML=options(Object.fromEntries(Object.entries(labels).filter(([key])=>!['wave','taylor','rossby','fronts'].includes(key)||key===({NS:'taylor',B:'wave',QG:'rossby',SQG:'fronts'})[model])))
  $('#preset').value=preset
@@ -113,7 +117,7 @@ function sync(){
  $('#field').innerHTML=options(o);$('#field').value=view
  fieldText();explain()
  $all('[data-sign]').forEach((b,j)=>{
-  b.textContent=model==='SQG'?['＋ 浮力','− 浮力','仅染料'][j]:['↺ 逆时针','↻ 顺时针','仅染料'][j]
+  b.textContent=model==='QG'?['＋ 位涡','− 位涡','仅染料'][j]:model==='SQG'?['＋ 浮力','− 浮力','仅染料'][j]:['↺ 逆时针','↻ 顺时针','仅染料'][j]
   b.setAttribute('aria-pressed',String(+b.dataset.sign===sign))
  })
  $all('#palettes button').forEach((b,j)=>b.setAttribute('aria-pressed',String(palette===j)))
@@ -121,21 +125,21 @@ function sync(){
 $('#model').innerHTML=options({NS:'二维水流 · NS',QG:'旋转与波 · QG',SQG:'表面锋线 · SQG',B:'分层内波 · Boussinesq'})
 $('#model').onchange=e=>{const m=e.target.value;confirmNew('换模型并重开实验？',()=>start({...settings,model:m,preset:({NS:'taylor',B:'wave',QG:'rossby',SQG:'fronts'})[m]}),true)}
 $('#preset').onchange=e=>{const preset=e.target.value;confirmNew('更换起始图案？',()=>start({...settings,preset}),true)}
-$('#field').onchange=e=>{view=e.target.value;explain();draw()}
+let manualLens=false;$('#field').onchange=e=>{manualLens=true;view=e.target.value;explain();draw()}
 $('#shuffle').onclick=()=>confirmNew('换一片新海？',()=>start({...settings,preset:settings.preset==='twin'?'twin':'gyre',seed:crypto.getRandomValues(new Uint32Array(1))[0]}),true)
 $('#plant').onclick=()=>{const n=$('#seed').valueAsNumber;if(!Number.isInteger(n)||n<0||n>4294967295)return note('种子范围 0 至 4294967295 的整数');confirmNew('用此编号重开？',()=>start({...settings,seed:n}),true)}
 $('#reset').onclick=()=>confirmNew('清空笔触，回到本次起点？',()=>start(),true)
 $('#pause').onclick=()=>{play(!playing);draw()}
 $('#step').onclick=()=>{play(false);manual=1;pump()}
 $('#focus').onclick=()=>{solo=!solo;$('#focus').setAttribute('aria-label',solo?'退出放大':'放大画布');$('#focus').textContent=solo?'退出放大':'放大画布';document.body.classList.toggle('solo',solo);draw();if(solo)scrollTo(0,0)}
-$all('[data-sign]').forEach(b=>b.onclick=()=>{sign=+b.dataset.sign;sync()})
+$all('[data-sign]').forEach(b=>b.onclick=()=>{manualLens=false;sign=+b.dataset.sign;sync()})
 function paletteButton([name],j){
  const b=document.createElement('button');b.innerHTML='<i></i>'+name
  if(j===6)b.id='borrowed'
  b.firstChild.style.background=ramp(j);b.onclick=()=>{palette=j;sync();draw();if(!document.body.dataset.stage)note('已换成「'+name+'」色版')};$('#palettes').append(b)
 }
 Palettes.forEach(paletteButton)
-$all('.slider input').forEach(el=>{el.oninput=()=>{el.style.setProperty('--f',((el.value-el.min)/(el.max-el.min)*100)+'%');el.nextElementSibling.textContent=(+el.value).toFixed(2)};el.oninput()})
+$all('.slider input').forEach(el=>{el.addEventListener('input',()=>{manualLens=false;explain()});el.oninput=()=>{el.style.setProperty('--f',((el.value-el.min)/(el.max-el.min)*100)+'%');el.nextElementSibling.textContent=(+el.value).toFixed(2)};el.oninput()})
 function probeCell(){
  const active=frame&&page==='science'&&$('#reticle').style.display==='block'
  const el=$('#local');el.hidden=!active
@@ -155,9 +159,14 @@ function mark(x,y){
  if(replay||!frame||queue.length>=10||records.length+queue.length>=20000){if(records.length>=20000)note('已达到两万次脉冲上限');return}
  const r=+$('#radius').value
  if((!sign||!+$('#force').value)&&!+$('#dye').value){note('这支笔没有力度或染料，请调高至少一项');return}
- const s=+$('#force').value*sign*(settings.model==='SQG'?r*.75:1)
+ const {s}=brushState()
  dismissGuide()
  if(!painted){painted=true;explain()}
+ if(page==='studio'&&!manualLens&&!+$('#dye').value&&s&&['dye','thread','front'].includes(view)){
+  view='vort';$('#field').value=view;explain();note('只搅水，已切到涡量图')
+ }else if(page==='studio'&&!manualLens&&!s&&view!=='dye'){
+  view='dye';$('#field').value=view;explain();note('仅染色，已切到染料图')
+ }
  queue.push({x,y,r,s,dye:+$('#dye').value})
  window.dispatchEvent(new Event('atelier-stroke'))
  pump()
@@ -227,9 +236,10 @@ function explain(){
  const m=settings.model,field=$('#field')
  const meanings={psi:'流函数 ψ 的等值线表示瞬时流线。',dye:'看颜色被水流拉长、卷起。',thread:'金线和白线起初是水平的。它们跟着同一批水点移动。',stream:'线条指向此刻的流动方向，不是水点走过的路。',front:'数值越大，附近的染料浓度变化越快。',speed:'数值越大，水流越快。',vort:'看哪里在打转。正值逆时针，负值顺时针。',scalar:m==='QG'?'位涡把旋转和层厚变化联系起来，这里只看偏离背景的部分。':'表面浮力的分布会决定水怎么流。',buoy:'看水团更倾向上浮还是下沉。正值表示向上的浮力。'}
  $('#meaning').textContent=meanings[view]
- $('#impact').textContent=sign===0?'只加颜色，让原来的水流带着它走。':m==='SQG'?'改变表面浮力，让周围的水跟着流动。':'落笔时，附近的水会'+(sign>0?'逆':'顺')+'时针旋转。'
+ const ink=+$('#dye').value,spin=sign*+$('#force').value
+ $('#impact').textContent=!spin&&!ink?'力度和染料都为零。请调高一项。':!spin?'只滴墨，不搅水。静水中墨迹只会扩散，已有水流才会带它走。':!ink?'只搅水，不加墨。落笔后用涡量图看旋转。':m==='QG'?'同时改变位涡和染料。位涡决定流动，墨水随水走。':m==='B'?'在剖面打旋并滴墨，不直接注入浮力。':m==='NS'?'像用手轻搅一下，同时滴入墨水。墨会随水走，却不会推着水流动。':sign===0?'只加颜色，让原来的水流带着它走。':m==='SQG'?'改变表面浮力，让周围的水跟着流动。':'落笔时，附近的水会'+(sign>0?'逆':'顺')+'时针旋转。'
  $('#force').disabled=sign===0
- $('#brushInfo').textContent=sign===0?'不搅动水流':m==='SQG'?'改变浮力':'搅动水流'
+ $('#brushInfo').textContent=!spin?'不搅动水流':m==='SQG'?'改变浮力':'搅动水流'
  $('#title').textContent=painted?(playing?'让水流接着画':'水面已定格'):'在水面上，画一道弧'
  $('#lead').textContent=!playing?'暂停时也能落笔，点「继续」看它流动。':painted?'试试换一种颜色，或反向再画一笔。':'按住拖动，再松手。看水流把颜色拉成细丝。'
  if(replay){
@@ -255,6 +265,10 @@ function fieldText(){
  const names={psi:'看流函数',dye:'染料的颜色',thread:'跟着水点走',vort:'看旋转方向',speed:'看流速快慢',stream:'看此刻流向',front:'找颜色的边界',buoy:'看浮力变化',scalar:settings.model==='QG'?'看位涡变化':'看表面浮力'}
  for(const o of $('#field').options)o.textContent=page==='science'?(o.value==='scalar'?(settings.model==='QG'?'位涡异常':'表面浮力'):Views[o.value]):names[o.value]
  $('#lens label').textContent=page==='science'?'观察量':'看水怎么流'
+}
+function brushState(){
+ const r=+$('#radius').value,d=+$('#dye').value
+ return {r,d,s:sign*+$('#force').value*(settings.model==='SQG'?.75*r:1)}
 }
 const entry=location.pathname.split('/').pop()
 if(entry==='lab.html'){playing=false;view='vort';Object.assign(settings,{preset:'taylor',nu:.01,alpha:0})}

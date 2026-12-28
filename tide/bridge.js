@@ -91,7 +91,7 @@ function readLab(force=false){
  const item=classics[c.preset],type=item?.[0]===c.model
  $('#origin').textContent=(painting?'画室原作已保留，回画室会舍弃实验分支。':'独立实验，可回画室接着画。')+' 点「继续」观察，或「走一步」逐帧读数。'
  $('#initial summary').textContent='初态 · '+(type?item[1]:labels[c.preset])+'　/　'+Models[c.model]
- $('#initial div').innerHTML='<p>'+(type?item[2]:c.preset==='blank'?'静止零场':'程序初态 · 编号 '+c.seed+'。当前画面还可能含手动笔触。')+'</p><p>'+(type?item[3]:'')+'</p><p>起点 t = 0，边长 2π，双周期，初场投影至保留模态。网格 '+c.n+'²，ν = '+c.nu+'，α = '+c.alpha+'，κ = '+c.kappa+(c.model==='QG'?'，Ld = '+c.ld+'，β = '+c.beta:c.model==='B'?'，N = '+c.N:'')+'，Δt 上限 '+c.limit+'。</p>'
+ $('#initial div').innerHTML='<p>'+(type?item[2]:c.preset==='blank'?'静水起点 · 活跃量、染料、速度和适用的浮力扰动均从零开始。之后的变化来自笔触与演化。':'程序初态 · 编号 '+c.seed+'。当前画面还可能含手动笔触。')+'</p><p>'+(type?item[3]:'')+'</p><p>起点 t = 0，边长 2π，双周期，初场投影至保留模态。网格 '+c.n+'²，ν = '+c.nu+'，α = '+c.alpha+'，κ = '+c.kappa+(c.model==='QG'?'，Ld = '+c.ld+'，β = '+c.beta:c.model==='B'?'，N = '+c.N:'')+'，Δt 上限 '+c.limit+'。</p>'
 }
 if(entry==='lab.html')navigate('science')
 if(entry==='atlas.html')navigate('gallery')
