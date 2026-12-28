@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>潮生 · 流场画室</title><link rel="stylesheet" href="style.css">
+</head><body data-room="studio" data-stage="1">
+<section id="coach" aria-label="互动引导" hidden>
+<div id="progress"></div><div class="words" id="lessonText" aria-live="polite" aria-atomic="true"><strong id="action"></strong><p id="reason"></p></div>
+<div class="coachKeys"><button id="prevStep">上一步</button><button id="nextStep">跳过这步</button><button id="leave">退出引导</button></div>
+</section>
+<section id="pilot" hidden aria-label="入门引导"><div id="pilotLine"><strong id="position"></strong><button id="stopPilot" class="plain">跳过引导</button></div><div id="mission" aria-live="polite" aria-atomic="true"><b id="task"></b><span id="purpose"></span></div></section>
+<header><div class="brand"><svg viewBox="0 0 60 60" aria-hidden="true"><circle fill="#de542e" cx="30" cy="30" r="28"/><path fill="none" stroke="#fff4da" stroke-width="2.1" d="M6 28Q22 4 37 11C64 23 43 52 28 42C18 36 24 22 33 26Q40 30 34 35M5 34Q27 4 40 20C50 34 34 44 29 36Q26 31 31 30M6 40Q16 26 18 24C31 7 46 26 38 34M10 45Q15 37 17 34Q21 60 48 44M15 49Q17 46 18 43Q26 57 40 51"/></svg>
+<div><strong>潮生</strong><span> TURBULENCE<br> ATELIER</span></div></div>
+<div class="topend"><button id="localGuide" class="plain" hidden>跟着做</button><button id="help">？ 帮助</button><button id="save" class="ink">保存作品</button><button id="home" class="plain">回画室</button></div></header>
+<div id="chapters" hidden><nav aria-label="工作区"><button data-page="studio" aria-pressed="true">回画室</button><button data-page="gallery">看图借色</button><button data-page="atlas">地球</button><button data-page="space">太空</button><button data-page="science">做实验</button></nav><p><b>流场图鉴</b>　浏览时暂时定格。点参照图看细节，点天体换一站。</p></div>
+<main>
+<div id="lab">
+<section id="intro"><div id="bench"></div><h1 id="title">在水面上，画一道弧</h1>
+<p id="lead" aria-live="polite">按住拖动，再松手。看水流把颜色拉成细丝。</p>
+</section>
+<div id="plate">
+<div class="plate-head"><span id="tag"></span><span id="status">准备画布…</span></div>
+<div class="frame"><canvas id="art" width="640" height="640" tabindex="0" aria-describedby="direction" aria-label="水面，按住拖动或用方向键移动笔尖，回车落笔"></canvas><div id="reticle"></div><output id="local" hidden></output><span id="orient"></span>
+<div id="gesture" hidden aria-hidden="true"><svg viewBox="0 0 400 400"><path d="M103 235 Q164 111 288 190" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 6"/><path d="M270 171L290 191L263 195" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="103" cy="235" r="19" fill="none" stroke="white" stroke-width="3"/><circle r="9" fill="#fff" stroke="#173437" stroke-width="1.5"><animateMotion dur="2.8s" repeatCount="indefinite" path="M103 235 Q164 111 288 190"/></circle></svg></div>
+<button id="skip" hidden>跳过提示 ×</button></div>
+<div class="player"><button id="pause">暂停</button><button id="step" title="暂停并推进一次计算">走一步</button><button id="focus" aria-label="放大画布">放大画布</button><button id="reset">重新开始</button></div>
+<div class="scale"><span id="low"></span><i id="strip"><b id="zero" hidden>0</b></i><span id="high"></span><span id="unit"></span></div>
+</div>
+<aside>
+<div id="studio">
+<div id="flow">
+<div id="direction" role="status" aria-live="polite" aria-atomic="true">
+<div id="folio"><span id="stage"></span><i></i></div><h1 id="prompt"></h1><p id="hint"></p></div>
+<div id="tray"></div><div id="actions"></div>
+<div class="linkbar"><button id="bypass" class="plain">跳过引导</button><button id="tools" class="plain" aria-expanded="false">调整画笔</button><button id="more" class="plain" aria-expanded="false" aria-controls="chapters">深入探索 ↗</button></div>
+</div>
+<div class="lineTitle"><h3>换个颜色</h3><span>水流保持不变</span></div><div id="palettes"></div>
+<div class="lineTitle"><h3>选择笔触</h3><span id="brushInfo"></span></div>
+<div class="stroke"><button data-sign="1" aria-pressed="true"></button><button data-sign="-1"></button><button data-sign="0"></button></div>
+<p id="impact"></p>
+<details id="brushTools"><summary>调笔的粗细、力度和染料</summary>
+<label class="slider">笔幅<input type="range" id="radius" min=".10" max=".65" step=".01" value=".26"><output></output></label>
+<label class="slider">力度<input type="range" id="force" min="0" max="4" step=".05" value="1.15"><output></output></label>
+<label class="slider">染料<input type="range" id="dye" min="-2" max="2" step=".05" value=".9"><output></output></label>
+<p>笔幅越大，影响越宽。力度决定搅动强弱。染料调到零只搅水，负值会降低当地的染料浓度。</p></details>
+</div>
+<div id="lens"><label for="field">看水怎么流</label><select id="field" aria-describedby="meaning"></select></div><p id="meaning"></p>
+<div id="pro" hidden>
+<details id="config"><summary>换模型或调整参数</summary>
+<p>更换模型或起始图案将重开实验。只想改变画面，请用上方的观察方式。</p>
+<label>选择模型<select id="model"></select></label><p id="shortnote"></p>
+<label>起始图案<select id="preset"></select></label>
+<button id="adjust">调整网格与物理参数</button>
+<details><summary>用编号重现实验初态</summary>
+<p>双涡和群涡由编号决定。其他初态固定。要还原落笔过程，请在保存作品中保存实验记录。</p>
+<div class="seed"><label>编号 <input type="number" id="seed" autocomplete="off" min="0" max="4294967295" step="1" value="729"></label><button id="plant">按编号重开</button></div></details></details>
+<section id="science" hidden></section></div>
+<div id="extra"><button id="shuffle">随机换海</button><button id="replay">打开实验记录</button></div>
+</aside></div>
+<section id="gallery" hidden></section><section id="atlas" hidden></section><section id="space" hidden></section></main>
+<footer><a href="../index.html" style="color:inherit">← 返回宇宙主页</a><button class="plain" id="againHelp">？ 帮助</button><span id="fps"></span><span>仅在本页运行，刷新会清空</span></footer>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="dialoghead"><strong id="sheetTitle"></strong><button id="close" aria-label="关闭">×</button></div><div id="inside"></div></dialog>
+
+<div id="toast" role="status" hidden></div>
+<script src="core.js"></script><script src="print.js"></script><script src="science.js"></script><script src="export.js"></script><script src="plates.js"></script><script src="exhibit.js"></script><script src="atlas.js"></script><script src="observations.js"></script><script src="space.js"></script><script src="formula.js"></script><script src="app.js"></script><script src="guide.js"></script>
+<script src="flow.js"></script><script src="bridge.js"></script><script src="pilot.js"></script><dialog id="ask" aria-labelledby="askTitle">
+<div class="dialoghead"><strong id="askTitle">问问潮生　·　离线帮助</strong><button id="closeAsk" aria-label="关闭问答" autofocus>×</button></div>
+<div class="askBody">
+<p>本地词条 · 关闭即清空</p>
+<div class="askRow"><input id="query" aria-label="输入关于潮生的问题" placeholder="例如 E(5) 是什么？" maxlength="160" autocomplete="off" autocorrect="off" spellcheck="false"><button id="sendAsk" class="ink">提问</button><button id="emptyAsk" class="plain">清空</button></div>
+<section id="answer" aria-live="polite" hidden><h3 id="subject"></h3><div id="brief"></div><details id="deeper"><summary>展开公式与细节</summary><div id="mathHelp"></div></details><button id="jumpGraph" class="plain" hidden>定位波数滑杆 ↓</button></section>
+<aside hidden id="issue"><a target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">到 GitHub 提 Issue ↗</a><p>Issue 公开可见。请自行登录提交，只描述页面和问题。不要粘贴隐私、密钥、个人文件或不想公开的实验记录。链接不会附带提问或实验数据。</p></aside><div id="hints"></div><p>只回答本作品的问题，不联网。请勿填写私人信息。</p>
+</div></dialog><script src="ask.js"></script></body></html>

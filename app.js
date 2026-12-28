@@ -105,11 +105,11 @@ function openMap(){
  title.textContent=(i+1)+'　'+s.alias;sub.textContent=s.name;mark.textContent=s===local?'当前':visited.has(s.id)?'✓':'↗'
  b.append(title,sub,mark);b.onclick=()=>jump(s);nav.append(b)
  })
- for(const s of systems)for(const p of s.works){
+ for(const s of systems)for(const p of [...s.works].reverse()){
  if(p.type!=='page'&&s!==local)continue
  const b=document.createElement('button')
  b.textContent='✦ '+s.alias+'　·　'+p.title
- b.className='destination';b.style.setProperty('--tone',s.color)
+ b.className='destination';b.dataset.work=p.id;b.style.setProperty('--tone',p.ink||s.color);if(p.ink){b.style.background='#0b2035';b.style.borderColor=p.ink+'66'}
  b.onclick=()=>{atlas.close();if(p.type==='page')openWork(p);else approach(p)};nav.prepend(b)
  }
  show(atlas);drawMap()
@@ -173,7 +173,7 @@ work.onclose=()=>{
 }
 function openWork(p){
  halt()
- if(p.type==='page'&&p.src===p.id+'/index.html'){
+ if(p.type==='page'&&(p.src===p.id+'/index.html'||({'tide-art':'tide/index.html','tide-lab':'tide/lab.html','tide-atlas':'tide/atlas.html'})[p.id]===p.src&&typeof p.src==='string')){
  location.assign(p.src);return
  }
  const box=$('#work section')
@@ -296,13 +296,13 @@ function paint(t){
  if(cx<0||cx>W||cy<0||cy>H)pointer(cx,cy,local.color)
  for(const p of local.works){
  const [x,y]=position(p)
- flare(g,x,y,51,local.color)
- g.save();g.translate(x,y);g.rotate(-.35)
+ flare(g,x,y,51,p.ink||local.color)
+ g.save();g.translate(x,y);g.rotate(p.ring??-.35)
  const planet=g.createRadialGradient(-6,-8,1,0,0,17)
- planet.addColorStop(0,'#fff9ec');planet.addColorStop(.35,'#ffbf87')
- planet.addColorStop(.76,'#cc6c78');planet.addColorStop(1,'#442146')
+ planet.addColorStop(0,'#fff9ec');planet.addColorStop(.35,p.ink||'#ffbf87')
+ planet.addColorStop(.76,p.shade||'#cc6c78');planet.addColorStop(1,'#442146')
  g.fillStyle=planet;g.beginPath();g.arc(0,0,16,0,tau);g.fill()
- g.strokeStyle='#ffdfb5';g.lineWidth=1.5;g.beginPath();g.ellipse(0,0,26,7,0,-.55,3.7);g.stroke();g.restore()
+ g.strokeStyle=p.ink||'#ffdfb5';g.lineWidth=1.5;g.beginPath();g.ellipse(0,0,26,7,0,-.55,3.7);g.stroke();g.restore()
  label(clamp(x,86,W-86),y+39,p.title,'white',W<500?12:14)
  }
  if(pulse&&!reduced&&now-pulse.start<2){
