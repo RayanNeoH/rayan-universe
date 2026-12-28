@@ -9,7 +9,9 @@ const systems=[
   {id:'tide-lab',title:'潮生 · 湍流实验室',type:'page',src:'tide/lab.html',x:212,y:175,ink:'#8ebaff',shade:'#353594',ring:.44},
   {id:'tide-atlas',title:'潮生 · 流场图鉴',type:'page',src:'tide/atlas.html',x:-54,y:466,ink:'#ffca7d',shade:'#933f5d',ring:-.85}
  ]},
- {id:'science',alias:'弦月',name:'数学与物理',color:'#bd9afe',shape:'crescent',x:-290,y:164,tilt:.42,works:[]},
+ {id:'science',alias:'弦月',name:'数学与物理',color:'#bd9afe',shape:'crescent',x:-290,y:164,tilt:.42,works:[
+  {id:'gravity-slingshot',title:'引力弹弓 · 星港速递',description:'驾驶快递飞船借力绕星，收集星尘，沿航迹测量引力。',type:'page',src:'gravity-slingshot/index.html',x:176,y:124,ink:'#82ffe1',shade:'#5331a1',ring:-.62}
+ ]},
  {id:'simulation',alias:'镜像',name:'仿真模拟与数字孪生',color:'#ff8fae',shape:'binary',x:290,y:164,tilt:-.22,works:[]}
 ]
 const modules=new Map()

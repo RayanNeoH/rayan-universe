@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="description" content="驾驶快递飞船借力绕星，收集星尘，沿航迹测量引力。"><title>引力弹弓 · 星港速递</title><link rel="stylesheet" href="style.css">
+<body><main><header><a class="return" href="../index.html" aria-label="返回宇宙主页">← 宇宙</a><strong>引力弹弓</strong><span>星港速递</span><button id="today">每日</button><button id="choose">航线</button><button id="help">玩法 ?</button></header>
+<section><div id="board"><canvas width="960" height="960" tabindex="0" aria-label="飞行区，方向键瞄准，空格发射"></canvas><div id="tools" hidden>
+<div class="row"><button id="flytool" aria-pressed="true">操控</button><button id="probe" aria-pressed="false">点测引力</button><button id="scan" aria-pressed="false">航迹取样</button></div>
+<div class="row"><button id="tags" aria-pressed="false">星体标注</button><button id="guide7">图例 · 物理量 ?</button></div>
+<div id="scrub" hidden><label for="time7" id="when"></label><input aria-label="沿轨迹选择时刻" type="range" id="time7" min="0" max="0" value="0" step="1"></div>
+<div id="tip7"></div></div></div>
+<aside><div id="instrument" hidden><strong id="origin"></strong><div id="sample"></div><details id="parts"><summary>逐星计算 · 向量相加</summary><div id="breakdown"></div></details><button id="back7" hidden>返回操控</button></div><small id="tag">ORBITAL MAIL　/　01</small><h1 id="name"></h1><p id="task"></p>
+<div id="stats"><span id="angle"></span><span id="speed"></span><span id="clock"></span><button id="definitions" aria-label="图例与物理量">图例 ?</button></div>
+<div id="adjust" class="row"><button data-n="-1" aria-label="角度减一度">−1°</button><button data-n="1" aria-label="角度加一度">+1°</button><button data-n="-2" aria-label="初速减二">速 −2</button><button data-n="2" aria-label="初速加二">速 +2</button></div><div class="gauge"><span id="fuel"></span><span id="best"></span></div>
+<div id="lesson" hidden><button id="skip">跳过</button>首航已瞄准 · 直接点「发射」<br>沿绿线绕星，中途不用点。</div>
+<div id="assist" hidden><span id="tries"></span><button id="answer" hidden>查看答案</button></div>
+<p id="message" role="status"></p>
+<div class="row"><button id="retry">↻ 重试</button><button id="pause">暂停</button><button id="launch">发射 ↗</button></div>
+
+<div class="row" id="modes"><button id="calc" aria-expanded="false">计算与测量</button><button id="stage" aria-pressed="false">松手发射</button></div>
+<div id="panel" hidden>
+<div class="row" id="params">
+<label>角度 °<input type="number" step="any" min="-180" max="180" id="deg" inputmode="text">−180 至 180</label>
+<label>初速 L/T<input type="number" step="any" min="45" max="230" id="vel" inputmode="decimal">45 至 230</label>
+</div>
+<div id="note"></div><strong id="verdict"></strong><div id="numbers"></div>
+<div id="plot" role="group" aria-label="加速度、速度和站距共用时间轴"></div>
+<details><summary>坐标、引力与捕获规则</summary><div id="bodies"></div>
+<p>游戏长度 L、时间 T，非真实公里和秒。左上角为原点，右 +x，向下 +y。发射角从向右逆时针量，v₀ = V(cos θ, −sin θ)。方形边界 0–640，时限 12 T。</p>
+<p>dr/dt = v，dv/dt = a<br>a = −Σ μᵢ(r−rᵢ)/|r−rᵢ|³<br>μ = GM，单位 L³/T²。球外无软化。飞船半径 5，星心距 ≤ R+5 判碰撞。最小净空已扣双方半径。</p>
+<p>Φ = −Σ μᵢ/|r−rᵢ|<br>ε = |v|²/2 + Φ，单位 L²/T²。固定场无推进时理论守恒。预设圆轨道卫星令势随时间变化。Δεg 扣除推进瞬间的比能跳变，含积分误差。</p>
+<p>橙色表示合加速度，蓝色表示速度。船旁箭长分别为 24+78a/(80+a)、24+0.24v，背景箭长 6+22a/(55+a)，取模长、零值不画。白金箭为推进方向，每次 Δv = 18 L/T。</p>
+<p>速度 Verlet，固定步长 1/240 T，先半步更新速度、整步位置、再半步速度。光滑区全局二阶，近星误差较大。步内相对直线段测距，终止时间取步末。曲线每 8 步采样并补终点，纵轴分别从零到各自峰值，横轴为模拟时间。</p></details></div><button id="card" hidden>✦ 生成送达纪念卡</button><div class="row"><button id="gravity" aria-pressed="true">引力 开</button><button id="dust" aria-pressed="false">✧ 星尘 关</button><button id="hint">提示</button><button id="audio" aria-pressed="false">声音 关</button></div><details id="extras"><summary>飞行仪表与纪录</summary><div class="row"><button id="guess">预测 开</button><button id="data">物理 关</button><button id="ghost">航迹 开</button></div></details></aside></section></main>
+<dialog><button id="close">关闭 ×</button><div id="content"></div></dialog>
+<script src="orbit.js"></script><script src="routes.js"></script><script src="art.js"></script><script src="dust.js"></script><script src="sound.js"></script><script src="track.js"></script><script src="measure.js"></script><script src="game.js"></script></body></html>
