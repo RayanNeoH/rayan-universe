@@ -1,0 +1,24 @@
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#123e3a,transparent 55%),#07181e;color:#ecf6de;font:16px/1.6 system-ui,sans-serif}main{width:min(94%,1080px);margin:auto;padding:20px 0}header,.head,#coach,.bar,#brush,.top,#report,header b{display:flex;align-items:center;gap:10px;justify-content:space-between}header{border-bottom:1px solid #406058;padding-bottom:12px}header b{font-size:21px;letter-spacing:2px}small{color:#b8d3ca}header small{margin-right:auto;font:13px monospace;letter-spacing:3px}button,select{min-height:44px;font:inherit;color:inherit;background:#102c32;border:1px solid #40645f;border-radius:22px;padding:6px 16px;cursor:pointer}select{border-radius:10px}button:hover,button[aria-pressed=true]{border-color:#cbf8a5}h1{font:normal clamp(27px,4vw,48px)/1.25 Georgia,serif;margin:24px 0}#goal{color:#c5ee9b;font-size:15px}#coach{background:#183a36;border-radius:12px;padding:3px 14px;margin-bottom:18px}#progress,#epoch{color:#cafa98;font:600 16px monospace}#advice{flex:1}#skip{background:none;border:0;color:#b6ccc0;padding:4px}section{display:grid;grid-template-columns:1.25fr 1fr;gap:6%}article,aside{min-width:0}.top{margin-bottom:12px}canvas{display:block;width:100%}#land{touch-action:none;border-radius:20px;border:1px solid #5d8973;box-shadow:0 15px 55px #001c2860;cursor:crosshair}.bar,#brush{margin:15px 0}.bar button,#brush button{flex:1;padding:6px}#play,#exam{background:#c5f594;color:#0a2725;font-weight:700;flex:1.65}#a{color:#6dffe1}#b{color:#ff998f}#report{padding:10px 0}#report b{display:block;font:38px monospace;letter-spacing:-2px}#report small{font-size:15px}#history{background:repeating-linear-gradient(0deg,#142e32 0 1px,transparent 1px 33%)}.legend,footer{font-size:14px;color:#acc8bf;padding:7px 0}#exam{width:100%;margin-top:10px}#result{color:#e3f5af}details{border-top:1px solid #34524e}summary{cursor:pointer;padding:14px 0;font-weight:600}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form select{display:block;width:100%}p{margin:8px 0 15px;color:#c1d5d2}dialog{border:1px solid #537f70;background:#102c32;border-radius:18px;color:inherit;width:min(92%,450px)}dialog::backdrop{background:#061917cc}a{color:#c5f594}.focus{outline:2px dashed #c3f698;outline-offset:4px}button:disabled{opacity:.5}[hidden]{display:none!important}footer{text-align:center;margin-top:20px}@media(max-width:760px){section{display:block}main{max-width:480px;padding-top:10px}.head{display:block}h1{margin:15px 0 3px}header small{display:none}#coach{margin:8px 0;padding:3px 6px;font-size:15px;gap:6px}#land{width:min(100%,44vh);margin:auto}.bar,#brush{gap:5px;margin:12px 0}#brush button{font-size:14px;padding:4px 1px}.bar button{font-size:15px}.top{margin-bottom:8px}#report b{font-size:30px}#progress{font-size:14px}}
+body{background:radial-gradient(ellipse at 0% 10%,#14494088,transparent 55%),radial-gradient(ellipse at 90% 85%,#44304145,transparent 50%),#06191c}
+#coach{border:1px solid #416354;background:#153630}
+#play,#exam{box-shadow:0 4px 20px #b7fb9412}
+#report b{color:#cef9ae;font:600 36px/1.45 Consolas,monospace;font-variant-numeric:tabular-nums}
+#report #loss{color:#fff2c4}
+#report{padding:8px 0 12px}#history{max-height:82px}
+#tree{border-block:1px solid #29504b;background:linear-gradient(100deg,#102e3080,transparent);border-radius:12px}
+#result:not(:empty){padding:10px 12px;background:#16372c;border-left:3px solid #c7f892;border-radius:7px}
+.key{text-align:center;font-size:14px;color:#dfce97;margin:6px 0}
+summary{color:#caf0de}
+button,summary,select{touch-action:manipulation}
+#coach strong{white-space:nowrap}#goal{border:1px solid #4e6957;border-radius:24px;padding:4px 12px}
+@media(max-width:760px){#coach{position:sticky;top:0;z-index:2;scroll-margin-top:5px}#goal{border:0;padding:0}#land{width:min(100%,42vh)}#report b{font-size:29px}.bar{margin:6px 0 12px}#exam{scroll-margin-block:60px 10px}.focus{outline-offset:2px}#result{scroll-margin-top:60px}#advice{font-size:14px}}
+@media(min-width:761px){article{position:sticky;top:10px;align-self:start}#land{width:min(100%,62vh);margin:auto}.bar{margin:9px 0}#coach{margin-bottom:14px}.top{margin-bottom:8px}h1{margin:17px 0}}
+
+#coach:has(#skip[hidden]){position:static}
+details{scroll-margin-top:63px}
+#history{border-bottom:1px solid #46726a}
+legend,output,#probe,#legend{font-variant-numeric:tabular-nums}
+#play,#exam{min-height:46px}
+@media(max-width:760px){#coach{margin:7px 0}#coach:has(#skip[hidden]){padding:8px}.bar{scroll-margin-top:54px}}
+
+.journey{display:flex;align-items:center;justify-content:space-between;gap:5px;max-width:1120px;margin:0 auto;padding:3px 8px}.journey a{display:inline-block;text-decoration:underline;text-underline-offset:4px;font:600 14px/38px system-ui;color:inherit;cursor:pointer}

@@ -110,7 +110,10 @@ function openMap(){
  const b=document.createElement('button')
  b.textContent='✦ '+s.alias+'　·　'+p.title
  b.className='destination';b.dataset.work=p.id;b.style.setProperty('--tone',p.ink||s.color);if(p.ink){b.style.background='#0b2035';b.style.borderColor=p.ink+'66'}
- b.onclick=()=>{atlas.close();if(p.type==='page')openWork(p);else approach(p)};nav.prepend(b)
+ b.onclick=()=>{atlas.close();if(p.type==='page')openWork(p);else approach(p)};const row=document.createElement('div'),code=document.createElement('a')
+ row.className='orbitLink';code.href='https://github.com/RayanNeoH/rayan-universe/tree/main/source/'+(p.id.startsWith('tide-')?'turbulence-atelier':p.id)
+ code.target='_blank';code.rel='noopener noreferrer';code.textContent='源码 ↗';code.setAttribute('aria-label',p.title+' 源码与复现')
+ row.append(b,code);nav.prepend(row)
  }
  show(atlas);drawMap()
 }

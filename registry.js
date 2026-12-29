@@ -1,12 +1,16 @@
 /* Public catalog. Stable keys are independent of title, order and coordinates. */
 const systems=[
- {id:'tech',alias:'硅谷',name:'计算机与电子科技',color:'#69e9ff',shape:'lattice',x:-398,y:-164,tilt:-.32,works:[]},
+ {id:'tech',alias:'硅谷',name:'计算机与电子科技',color:'#69e9ff',shape:'lattice',x:-398,y:-164,tilt:-.32,works:[
+  {id:'mnist-ink',title:'墨迹 · AI 眼中的数字',description:'写一位数字，比较两种神经网络。',type:'page',src:'mnist-ink/index.html',x:-198,y:116,ink:'#f4b888',shade:'#723d57',ring:-.42},
+  {id:'neural-garden',title:'神经园丁 · 训练大脑',description:'种下两种花，教神经网络为它们分界。',type:'page',src:'neural-garden/index.html',x:194,y:166,ink:'#96f7bb',shade:'#216451',ring:.32}
+ ]},
  {id:'ideas',alias:'曙光',name:'创意想象',color:'#ffbd78',shape:'sun',x:0,y:-260,tilt:.14,works:[
   {id:'future-star',title:'给未来的自己发射一颗星',type:'page',src:'future-star/index.html',x:181,y:110}
  ]},
  {id:'ocean',alias:'潮汐',name:'海洋与湍流',color:'#5aafff',shape:'whirlpool',x:398,y:-164,tilt:-.5,works:[
   {id:'tide-art',title:'潮生 · 流场画室',type:'page',src:'tide/index.html',x:-202,y:113,ink:'#43eed3',shade:'#085675',ring:-.38},
   {id:'tide-lab',title:'潮生 · 湍流实验室',type:'page',src:'tide/lab.html',x:212,y:175,ink:'#8ebaff',shade:'#353594',ring:.44},
+  {id:'fluid-detective',title:'流体侦探 · 追踪陡波',description:'在速度场中寻找预测误差，分辨学习与演化。',type:'page',src:'fluid-detective/index.html',x:210,y:-100,ink:'#ff905b',shade:'#115e72',ring:.51},
   {id:'tide-atlas',title:'潮生 · 流场图鉴',type:'page',src:'tide/atlas.html',x:-54,y:466,ink:'#ffca7d',shade:'#933f5d',ring:-.85}
  ]},
  {id:'science',alias:'弦月',name:'数学与物理',color:'#bd9afe',shape:'crescent',x:-290,y:164,tilt:.42,works:[

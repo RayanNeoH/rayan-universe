@@ -1,0 +1,11 @@
+墨迹 · AI 眼中的数字
+MNIST database of handwritten digits — Yann LeCun, Corinna Cortes, Christopher J. C. Burges. Based on NIST digits.
+Source and license information: https://keras.io/api/datasets/mnist/
+Archive: https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz
+Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+This release includes ten grayscale training examples (re-encoded), trained parameters and aggregate evaluation matrices in net.js. These materials are provided under CC BY-SA 3.0. If redistributing, preserve attribution and license adapted data alike. The full dataset is not bundled. No endorsement implied.
+Original training and browser code. Architectural references only:
+https://keras.io/examples/vision/mnist_convnet/
+https://github.com/pytorch/examples/tree/main/mnist
+https://github.com/tensorflow/tfjs-examples

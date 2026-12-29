@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>流体侦探 · 让 AI 推断看不见的流场</title><link rel="stylesheet" href="style.css">
+<div class="journey"><a id="returnHome" href="../index.html">← 回宇宙</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/RayanNeoH/rayan-universe/tree/main/source/fluid-detective">源码 / 复现实验 ↗</a></div><header><h1><svg width="48" height="36" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 10Q10 10 16 5T32 6T48 10 M0 18C16 18 14 10 23 10A8 8 0 1 1 16 22Q10 26 0 26 M20 18A4 4 0 1 0 24 14 M34 14Q36 18 48 18 M8 33Q14 30 20 31T36 28T48 26"/></svg>流体侦探</h1><small>FIELD NOTES　/　机器学习手记</small><button id="help">？ 重学</button></header>
+<nav><button id="one">01　追踪陡波</button></nav>
+<section id="mission">
+<div class="tag">FIELD BRIEF　/　实验任务 <button id="pass">跳过简介</button></div>
+<h2 id="question"></h2><p id="intro"></p>
+<div class="spread"><div><div id="view"><canvas width="800" height="400" id="picture" aria-label="参考时空图或圆柱下游观测窗口"></canvas><div id="key"></div></div>
+<div class="scrub"><button id="anim">▶ 演示</button><input type="range" min="0" max="80" id="moment" aria-label="观察物理时刻"><output id="now"></output></div>
+<div id="see"></div></div>
+<div id="lesson"><canvas id="section" width="800" height="270" aria-label="速度剖面"></canvas><div id="facts"></div>
+<details class="arch"><summary>用了什么机器学习模型？</summary><div id="architecture"></div></details><button id="enter">选择实验模式 →</button></div></div>
+<details><summary>方程与验证方法</summary><div id="basis"></div></details></section>
+<div id="workspace" hidden><button id="about">这个实验在预测什么？</button>
+<h2 id="choose"></h2><div id="modes"><button id="trainTab"><b>① 模型怎么学</b>训练迭代 n</button><button id="flowTab"><b>② 学完以后，流体怎么动</b>物理时间 t</button></div>
+<div id="distinction">训练迭代 n 改变权重。物理时间 t 在同一套最终权重下查询不同时刻。</div>
+<details class="arch"><summary id="modelHeader"></summary><div id="modelBody"></div></details>
+<div id="training"><aside id="guide" aria-live="polite"><b id="count"></b><span id="hint"></span><button id="skip">跳过</button></aside>
+<main>
+<div id="deck">
+<div class="heading"><b id="title"></b><span>回放真实训练记录（本地已训练）</span></div>
+<div class="player"><button id="play"></button><button id="prev" aria-label="上一存档">◀</button><button id="next" aria-label="下一存档">▶</button><button id="rate">1×</button><button id="reset">迭代归零</button></div>
+<div class="track"><label for="epoch" id="iter"></label><input id="epoch" min="0" type="range"><span id="frame"></span></div>
+<div id="summary"></div></div>
+<button id="goFlow" hidden>训练回放完成 · 去看学成后的流动 →</button><div id="flow">
+<div id="fields">
+<div id="sub"></div><div id="axes"></div><div class="pair"><article><strong id="a"></strong><canvas id="left" width="660" height="332" tabindex="0" aria-label="左图探针，方向键移动"></canvas></article><article><strong id="b"></strong><canvas id="right" width="660" height="332" tabindex="0" aria-label="右图探针，方向键移动"></canvas></article></div>
+<div class="tools" id="tools"></div>
+<div id="legend"></div>
+<div class="bar" id="water"><label id="control" for="step"></label><input type="range" min="0" value="0" id="step" max="20"><button id="jump">留出帧</button></div>
+<div id="probe" aria-live="polite"></div>
+<div id="slice"><label for="time" id="clock"></label><input type="range" max="80" id="time"></div>
+</div>
+<div id="trends"><h3>训练轨迹</h3><button id="compare">核对黏性</button><p id="verdict" hidden></p><div id="curves"></div><div class="foot">灰色为后续记录，青色为已回放部分。横轴为存档序号，每点对应一次真实存档，间隔的迭代数不同。竖线标出当前存档。除 ν 外，纵轴为对数刻度。</div><div id="teach"></div></div></div>
+<section class="notes"><div><h3 id="lineTitle"></h3><canvas id="plot" width="720" height="244"></canvas><div id="caption"></div></div><div><h3 id="metric"></h3><div id="numbers"></div></div></section>
+<details id="math"><summary>拆开模型 · 方程、损失与检验</summary><div id="text"></div></details>
+<footer>仅在本页运行　/　无量纲数值实验　/　预训练记录回放<br>资料与许可见随附 NOTICE.txt</footer></main></div>
+<section hidden id="physical">
+<aside id="fg"><b id="fc"></b><span id="fh"></span><button id="fs">跳过</button></aside>
+<div class="seaPanel"><div id="frozen"></div><div id="motionBar"><button id="move">▶ 播放流动</button><button id="back">前一帧</button><button id="forward">后一帧</button><button id="origin">t 归零</button></div>
+<div class="track"><label id="tick" for="instant"></label><input type="range" id="instant" min="0" value="0"><span id="length"></span></div><div id="cadence"></div></div>
+<div id="space">
+<div class="tools" id="channels"></div>
+<div id="filmAxis">位置 x 1 → 8　·　y −2 ↑ 2　·　无量纲</div>
+<div class="pair" id="films"><article><strong id="fa"></strong><canvas id="film0" width="660" height="332"></canvas></article><article><strong id="fb"></strong><canvas id="film1" width="660" height="332"></canvas></article></div>
+<div id="fk"></div></div>
+<div id="profile"><h3>当前速度剖面 · 无量纲</h3><div class="swatch">━ 数值参考　 <b>┅ 最终 PINN</b></div><canvas id="curve" width="850" height="380"></canvas></div>
+<div id="current"></div><p id="context"></p>
+<details id="mapToggle"><summary>在时空图上看当前时刻</summary><canvas width="660" height="332" id="strip"></canvas><p>最终模型 · x 从 −1 到 1，t 从 0 向下到 1。白线标出当前时刻。青色负向，橙色正向，色标 ±1.1。</p></details>
+<details><summary>模型与方程</summary><div id="physMath"></div></details></section></div><details><summary>来源与扩展</summary>本页为 Burgers 实验。圆柱尾流仅供本地研究，数据许可待核。<a target="_blank" rel="noopener noreferrer" href="https://github.com/RayanNeoH/rayan-universe/tree/main/source/fluid-detective">训练与验证 ↗</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/maziarraissi/PINNs">原研究代码 ↗</a></details>
+<script src="front.js"></script><script src="app.js"></script></html>

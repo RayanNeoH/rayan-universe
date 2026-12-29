@@ -1,0 +1,14 @@
+**/data/
+**/tmp/
+**/tests/
+**/play/
+**/__pycache__/
+**/*.npz
+**/*.npy
+**/*.history
+**/*.json
+**/release/net.js
+**/release/front.js
+**/release/wake.js
+**/release/f[0-9]*.js
+**/release/index.html

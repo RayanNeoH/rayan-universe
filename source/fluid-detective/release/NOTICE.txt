@@ -1,0 +1,31 @@
+流体侦探 / Fluid Detective  ·  本地研究与教学版
+模型及交互由本项目独立实现。未包含原始 MAT、第三方训练程序或第三方图片。
+Burgers 问题设定参考 DeepXDE
+https://deepxde.readthedocs.io/en/v1.13.1/demos/pinn_forward/burgers.html
+尾流基准来源 M. Raissi, P. Perdikaris, G.E. Karniadakis (2019)
+Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. JCP 378, 686–707.
+https://doi.org/10.1016/j.jcp.2018.10.045
+https://github.com/maziarraissi/PINNs/tree/master/main/Data
+cylinder_nektar_wake.mat 前 21 帧用于本地训练与评价。软件许可如下，未发现原始数据单独授权声明。公开分发前应另核对数据衍生产物许可。
+MIT License
+
+Copyright (c) 2018 maziarraissi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+

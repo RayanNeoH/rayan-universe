@@ -1,0 +1,4 @@
+神经园丁 · Neural Garden
+Original implementation of dense binary classifiers, backpropagation and Adam. All datasets are generated locally from mathematical functions.
+Educational inspiration: TensorFlow Playground, https://github.com/tensorflow/playground (Apache-2.0). No source, trained models, artwork or datasets copied.
+Adam: D. P. Kingma and J. Ba, Adam: A Method for Stochastic Optimization (2014), arXiv:1412.6980.

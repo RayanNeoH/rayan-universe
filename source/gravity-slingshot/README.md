@@ -1,0 +1,2 @@
+# 引力弹弓 · v8
+[运行源程序](../../gravity-slingshot/)。二维试探粒子，a = Σ μᵢ(rᵢ−r)/|rᵢ−r|³，步长 1/240，移动体走预定轨迹。固定关卡、普通与星尘各 8 条参考路线。运行 node proof.js，对照预测采样、实际飞行、引力及能量；输出 proof.json。16,362 个有效测点，最大加速度分量差低于 10⁻¹²。仅改相对路径，使用站点现有代码。物理启发 [NASA Cassini](https://science.nasa.gov/mission/cassini/gravity-assists/)，未使用其素材。
