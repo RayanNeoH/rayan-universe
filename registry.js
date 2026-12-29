@@ -10,7 +10,7 @@ const systems=[
  {id:'ocean',alias:'潮汐',name:'海洋与湍流',color:'#5aafff',shape:'whirlpool',x:398,y:-164,tilt:-.5,works:[
   {id:'tide-art',title:'潮生 · 流场画室',type:'page',src:'tide/index.html',x:-202,y:113,ink:'#43eed3',shade:'#085675',ring:-.38},
   {id:'tide-lab',title:'潮生 · 湍流实验室',type:'page',src:'tide/lab.html',x:212,y:175,ink:'#8ebaff',shade:'#353594',ring:.44},
-  {id:'fluid-detective',title:'流体侦探 · 追踪陡波',description:'在速度场中寻找预测误差，分辨学习与演化。',type:'page',src:'fluid-detective/index.html',x:210,y:-100,ink:'#ff905b',shade:'#115e72',ring:.51},
+  {id:'fluid-detective',title:'流体侦探 · PINN 实验室',description:'通过 Burgers 方程与圆柱尾流，探索物理信息神经网络如何求解流动和反演参数。',type:'page',src:'fluid-detective/index.html',x:210,y:-100,ink:'#ff905b',shade:'#115e72',ring:.51},
   {id:'tide-atlas',title:'潮生 · 流场图鉴',type:'page',src:'tide/atlas.html',x:-54,y:466,ink:'#ffca7d',shade:'#933f5d',ring:-.85}
  ]},
  {id:'science',alias:'弦月',name:'数学与物理',color:'#bd9afe',shape:'crescent',x:-290,y:164,tilt:.42,works:[
