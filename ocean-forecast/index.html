@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src blob:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>预见海洋 · 双生流场</title><link rel="stylesheet" href="style.css">
+<header><b>≋ 预见海洋</b><span>PELAGIC　 /　TWIN FLOWS</span><button id="home">实验任务</button><button id="help">？ 引导</button></header>
+<main hidden>
+<section id="intro">
+<small>OCEAN FORECAST　 /　双生流场</small>
+<h1>同一片海，<br>两种未来。</h1>
+<p>给出此刻整片水面的旋转，能预见多久以后的流动？</p>
+<div class="eq">ω(x,y,t)　→　ω(x,y,t + 0.16)</div>
+<p>颜色表示涡度 ω。橙色为逆时针，青色为顺时针。左侧用方程小步积分，右侧由学过 200 条轨迹的傅里叶神经算子（FNO）整场预测。</p>
+<button class="cta" id="enter">回到工作台　→</button></section>
+<section id="hero"><canvas width="512" height="512" id="cover"></canvas><div class="axis">y ↑　　x →　　[0, 2π)²　·　初始涡度 · 圆窗局部</div><div class="scale" id="cs"></div></section>
+</main>
+<div id="brief" hidden><p>任务　·　比较 50 步后两种方法差多远。细线为瞬时流线，长度不代表速度。所有量无量纲，最长 t = 8。场景是首尾相接的二维水面，不代表真实海域。</p><div class="eq">∂ₜω + u · ∇ω = ν ∇²ω　　ν = 0.008</div></div>
+<section id="desk">
+<div class="lead"><div><small>01　 /　INITIAL CONDITIONS</small><h1>选一片海</h1></div><button id="about">实验任务</button></div>
+<div id="coach"><strong>第 1/3 步</strong>　挑一个起点，或直接用这片海。 <button id="dismiss">跳过</button></div>
+<div class="work">
+<div><div class="tabs"><select id="seedCase" aria-label="初始场"><option>四涡相遇</option><option selected>十二涡群</option><option>二十一涡</option><option>剪切扰动</option><option>高频挑战</option><option>Taylor–Green</option><option>双涡旋</option><option>空白静水</option><option>强流 · 剪切检验</option><option>极限 · 预算检验</option></select><button id="shuffle">随机生成</button></div>
+<canvas width="512" height="512" id="sea" tabindex="0" aria-label="点按添加涡度，正值逆时针"></canvas>
+<div id="legend" class="scale"></div><div class="axis">y ↑　x →　[0,2π)²　·　ω₀ 涡度</div></div>
+<div class="panel"><p id="family"></p>
+<button class="cta" id="launch">看 AI 预测　→</button>
+<p>下一帧的涡度 ω(t + 0.16) 会在哪些位置改变？左图用方程积分，右图由 FNO 预测。每步都用自己的上一步继续。</p>
+<details><summary>生成器 · 调整涡群</summary><div id="rng"></div></details>
+<details><summary>画笔 · 添加主动涡度</summary><p>直接点按或划过海面。画的是带动流动的旋转，非染料。</p><div id="pen"></div></details>
+<div class="tools"><button id="direction">＋ 逆时针</button><button id="backstroke">撤销</button><button id="wipe">重置</button></div>
+<details id="read"><summary id="readtitle">导入潮生 CSV / 保存初值</summary><p id="format">潮生 v7 请选择「下载格点场」的 NS 128² CSV（非染料、非实验记录）。按 i,j 读 ω，约定 x 向右、y 向上。也接受本作初值文件 ocean-omega-v1（不含报告），仅接受周期、无量纲 NS 涡度。只取当前场作为新初值，黏性固定 0.008，无外力，无平均流。原强度不缩放。</p>
+<input id="file" type="file" accept=".csv,.json,text/csv,application/json"><button id="field">下载当前初值</button></details>
+<p id="note" role="status"></p>
+<button id="labShortcut">进入预测研究室 ↗</button><div id="meters"></div>
+<details id="shelf"><summary>初始动能谱 E(k)</summary><canvas id="initial" class="chart"></canvas><p>横轴 k，纵轴 log₁₀ E(k)，按最近整数分壳。k &gt; 10 不完整，显示下限 −12。零场没有谱能量。</p></details>
+</div></div></section><div id="lab" hidden>
+<aside id="tour" aria-live="polite"><b id="step"></b><span id="hint"></span><button id="skip">跳过</button></aside>
+<nav><button id="view">双生海</button><button id="science">诊断</button><button id="ai">模型与训练</button><button id="research">研究室</button></nav><section id="labNotes" hidden>
+<small>FORECAST LAB　 /　离线对照</small><h2>为什么越算越偏？</h2><details id="study7"><summary id="open7">强场训练 · 多训练就能更准吗？</summary>
+<p>对同一批五步模型，用同样预算再训练。只改变训练初值：一组继续看普通场，另一组把一半换成更强的场。</p>
+<select id="distribution" aria-label="测试分布"><option value="6100">强场 · 16 条</option><option value="6000">普通场 · 16 条</option></select>
+<div id="score7"></div><p>同一批新初值。表内相对 L² 先按轨迹平均，再按三个种子平均。原版只有一个模型。完整跑完不代表误差小。</p>
+<h3>离线回放 · 优化更新</h3><select id="chosen7" aria-label="训练种子"><option>671</option><option>672</option><option>673</option></select>
+<div class="row"><button id="replay7">播放记录</button><input id="scrub7" type="range" min="0" max="6" value="0" aria-label="微调更新"></div>
+<canvas class="chart" id="curve7"></canvas><p id="at7"></p>
+<p>横轴为训练更新 0–600，纵轴为所选分布的验证十步误差 %。青色继续普通训练，橙色混合增强。每 100 次记录一次，圆点是当前记录。无实时训练。</p>
+<details><summary>实验设计、能谱和物理预算</summary><p>96 条训练初值，普通组 RMS 0.48–0.83，增强组把 48 条换成随机尺度涡群和剪切扰动，目标 RMS 0.85–1.55，生成样本峰值限 7.5。两组各自使用 3 个起点一批，600 次更新，五步完整反传。16 条验证轨迹按两域平均十步误差选权重。测试初值独立。无调参后复测选优。</p><div id="audit7"></div><p>下表按当前种子、所选测试分布第 50 步汇总。R 是预测与参考的涡度范数比，ρ 衡量形状一致程度。谱差是壳动能绝对差之和，预算差 = |B预测 − B投影参考|，含时间求积和截断效应。</p></details></details><h3>历史实验 · v6 固定步长</h3>
+<p>以下曲线来自独立测试的 32 片海，与画布分开。橙色是你选的实验，青色是统一预算的单步 FNO。先试试每一步都把它拉回真值。</p>
+<div class="filters"><select id="ablation" aria-label="对照组"><option value="tf">逐步输入真值</option><option value="more">扩大到 800 条</option><option value="roll">五步递推训练</option><option value="long">延长至 t = 8</option><option value="phys">频谱与收支联合损失</option><option value="sensitive">参考解初值微扰</option><option value="coarse">32² 谱方法</option><option value="fno">原版 FNO</option><option value="cnn">原版 CNN</option></select>
+<select id="repeat" aria-label="随机种子"><option value="">三种子均值</option><option>671</option><option>672</option><option>673</option></select></div>
+<p id="why"></p>
+<select id="metric" aria-label="物理诊断"><option value="e">相对 L² · %</option><option value="abs">绝对 RMS</option><option value="rho">形状相关 ρ</option><option value="amp">幅值比 R</option><option value="E">动能 E</option><option value="Z">拟涡能 Z</option><option value="balance">投影预算差 |ΔB|</option></select>
+<div class="row"><label id="physical" for="instant"></label><input id="instant" type="range" value="50" min="1" max="50"></div>
+<canvas class="chart" id="metricPlot"></canvas>
+<div id="ranking"></div><p id="meaning"></p>
+<details open><summary>是否每次训练都一样？</summary><div id="scatter"></div></details>
+<details id="logPanel"><summary id="logOpen">打开实际训练记录</summary><p id="arch"></p><canvas id="trainPlot" class="chart"></canvas><p id="logText"></p></details>
+<details><summary>复核方法 · 数据、损失与误差分解</summary>
+<p>初值编号 0–199，增量 1000–1599，验证 200–223，新测试 2000–2031。每条完整轨迹只属于一个集合。模型按验证集十步均值最小选取，测试不参与。新组共用 σ≈0.63665、43,464 参数和相同学习率日程。各 1800 次 Adam 更新 × 3 个起点。更多轨迹不代表更多更新。五步组实际前向与反传步数为五倍。并发 CPU 计时仅说明本次实验成本。</p>
+<p>记 e=(预测−参考)/(σΔT)，L=〈e²〉。五步组递推五步，五个 L 取均值，梯度穿过全部步骤。物理组在 L 外加入 ¼Σ|k|²|ê|²/16 + 2[(δE+νΔTδZ)/(ΔTσ²)]²，其中 δ 是同一输入下下一帧相对投影参考的差。两个损失一同改变，无法分辨各自贡献。</p>
+<p>R=‖预测‖/‖参考‖，ρ 为归一化内积。每个样本的相对误差平方 = (R−1)² + 2R(1−ρ)。第二项包含相位及形状错位，不能唯一识别平移。先单独计算再平均，不直接代入总体均值。10% 是观察线，未越线记为右删失。逐步真值组的预算曲线拼接了不同输入，不视为自由轨迹。</p>
+<p>参考 Li 等 FNO（2010.08895）与 PDE-Refiner（2308.05732）的长期预测问题。本实验使用自研残差 FNO，未实现 PDE-Refiner。</p></details>
+</section>
+<div id="live">
+<div class="bar"><select hidden aria-label="选择初始场" id="kind"><option>01　相遇 · 四涡</option><option selected>02　群岛 · 十二涡</option><option>03　繁星 · 二十一涡</option><option>04　剪切扰动</option><option>05　细纹 · 分布外</option></select><button id="againDesk">初值</button><button id="play" class="cta">▶ 播放</button><button id="next">走一步</button><button id="zero">回起点</button><button id="diff">看误差</button></div>
+<div class="row"><label id="clock" for="time"></label><input id="time" type="range" min="0" max="50" value="0"><span id="index"></span></div>
+<div id="status" role="status"></div><div class="guard"><details><summary id="stepTag"></summary><p id="other"></p><p>一次预测跨越 ΔT = 0.16。两套 RK4 积分各自选步。h 是最近子步，CFL 是该帧各阶段 max(|u| + |v|) h / Δx 的最大值，Δx = 2π/N。目标 ≤ 0.52，阶段上限 0.60；2νK²h ≤ 0.45，K = ⌊N/3⌋。</p><p>每个子步核验截断前完整计算网格 E、Z 是否衰减，按 RK4 四阶段权重积分耗散。两项相对收支偏差均须小于 10⁻⁵。不合格就减半重算。最多 24 子步，h ≥ 0.000625。超限停在有效帧，未提交的状态不参与比较。</p><p>FNO 一次映射整段时间，不受同一个 RK4 限制。它仍可能相位错位、幅度漂移或发散。峰值超过 100 或出现非有限数时拒绝提交。10% 仅是误差观察线。平滑不保证正确。</p></details><button hidden id="retry">重算此步</button><span id="progress"></span></div>
+<div class="pair"><article><b>方程海 · 64²→32²</b><canvas width="512" height="512" id="a" tabindex="0" aria-label="参考场，点选探针或使用方向键"></canvas></article>
+<article><b id="right"></b><canvas width="512" height="512" id="b" tabindex="0" aria-label="AI 场，点选探针或使用方向键"></canvas></article></div>
+<div class="axis">y ↑　 x →　 [0, 2π)²　·　周期边界</div>
+<div class="scale" id="scale"></div><div id="point"></div>
+<details id="switchPanel"><summary id="swTitle">切换画布模型 · 从同一初值重算</summary>
+<p>默认原版。强场模型针对混合分布；在普通场可能更差。其余为受控研究中预先指定的种子 671，切换后回到 t=0。研究室曲线独立于此。</p>
+<select id="operator" aria-label="画布模型"><option value="old">原版 FNO</option><option value="wide">强场 671</option><option value="local">续训 671</option><option value="base">单步 671</option><option value="roll">五步 671</option><option value="more">800 条 671</option><option value="long">长时域 671</option><option value="phys">联合损失 671</option></select></details><div id="cross"></div><div id="stats"></div><div class="tools"><button id="edit">返回初始场</button><button id="flow" aria-pressed="true">显示流线</button></div><div id="brush" hidden><p>点按左图或方向键定位后按 Enter，添加一个旋涡。每笔从 t = 0 重新计算双生海，属于分布外实验。可反向叠加。</p><button id="sign">＋ 逆时针</button> <button id="undo">撤一笔</button> <button id="restore">恢复预设</button></div><details id="game"><summary id="gameTitle">猜一猜 · 两片海何时分叉？</summary><p>从起点逐步检查。猜相对 L² 误差第一次达到 10% 的时段。10% 只是一条观察线。</p><div class="tools"><button id="early">1–10 步</button><button id="mid">11–30 步</button><button id="late">更晚或未到</button></div><p id="result" role="status"></p></details><details id="out"><summary id="outTitle">保存实验图 / 报告</summary><p>图像保存此刻双图，报告包括初始网格与诊断，另列研究室所选独立对照。仅在主动点击后下载。</p><button id="poster">保存 PNG</button> <button id="report">导出报告 JSON</button></details><div id="perf"></div>
+</div>
+<div id="diagnostics" hidden><h2>此刻，误差长在哪里？</h2><p id="fixed"></p><p id="selected"></p><div id="extraRead"></div><div id="values"></div>
+<h3>相对 L² 误差 · %</h3><canvas class="chart" id="history" aria-label="已计算的预测误差，点选返回双生海相应步" width="840" height="310"></canvas>
+<p>橙线 FNO，青线 32² 谱法。两者都与投影后的 64² 解比较。横轴是预测步 n。点曲线可回到相应时刻。R 是预测与参考的涡度范数比，谱差为各壳动能差绝对值之和。</p>
+<h3>动能壳谱 E(k)</h3><canvas class="chart" id="spec" width="840" height="310"></canvas><p>青线参考，橙线 FNO。纵轴 log₁₀ E(k)，横轴波数壳 k。</p>
+<div id="formulas"></div></div>
+<div id="learn" hidden><h2>海面如何变成频率？<small>　下方训练记录为原版</small></h2>
+<div id="frequency"></div><canvas id="modes" width="384" height="384"></canvas><div id="model"></div>
+<h3>原版历史记录 · log₁₀</h3><canvas class="chart" id="loss" width="840" height="310"></canvas><p>横轴为优化更新次数。青线为区间平均训练损失，橙线为验证集 10 步相对 L²。此图与物理时间独立。</p>
+<div id="bench"></div>
+</div></div>
+<footer>纯本地计算 · 不保存输入<br><span id="routes"><a href="../index.html">← 返回宇宙</a>　<a href="../tide/index.html">潮生画室</a>　</span><a target="_blank" rel="noopener noreferrer" href="https://github.com/RayanNeoH/rayan-universe/tree/main/source/ocean-forecast">训练与复现 ↗</a></footer>
+<script src="core.js"></script><script src="stats.js"></script><script src="data.js"></script><script src="stability.js"></script><script src="app.js"></script><script src="desk.js"></script><script src="study.js"></script><script src="lab.js"></script><script src="weights.js"></script><script src="six.js"></script><script src="new.js"></script></html>

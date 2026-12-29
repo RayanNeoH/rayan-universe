@@ -217,7 +217,7 @@ $('#save').onclick=async()=>{
  if(p===6){look.source=collection.findIndex(v=>v[0]===Palettes[6][0]);look.colors=Palettes[6][1].slice()}
  const trace={version,cfg:s.cfg,events:records.slice(),end:d.steps,look}
  const name=s.cfg.model+'-'+s.cfg.seed+'-'+d.steps
- show('保存作品',`<div class="printChoice">
+ show('保存作品',`<button id="predictSea" class="ink" style="width:100%;margin:6px 0 12px;border-radius:16px;padding:8px" ${s.cfg.model==='NS'&&s.cfg.n===128?'':'disabled'}>预测这片海 ↗<small style="display:block;font-size:14px;line-height:1.6;color:#c4e8e1">${s.cfg.model==='NS'&&s.cfg.n===128?'只交接涡度 · 原作保留在画室':'需要 NS 模型与 128² 网格'}</small></button><p id="transport" role="status"></p><div class="printChoice">
  <div><canvas id="proof" aria-label="当前作品的低分辨率版画构图预览"></canvas><p class="proofLabel">版画预览 · ${Palettes[p][0]}</p></div>
  <div class="shelf">
  <button id="printArt" class="ink">下载艺术版画<small>带标题和色条 · 2400 × 3000</small></button>
@@ -236,7 +236,7 @@ $('#save').onclick=async()=>{
  <button id="exportGrid">下载格点场<small>原网格上的数值 · CSV</small></button>
  <button id="seq">下载连续静帧<small>独立演算 8 帧，附时间表 · ZIP</small></button>
  </div></details>`)
- const proof=$('#proof');proof.width=416;proof.height=520
+ $('#predictSea').onclick=()=>launchTwin(s);const proof=$('#proof');proof.width=416;proof.height=520
  const gc=proof.getContext('2d');gc.fillStyle='#f6f2e6';gc.fillRect(0,0,416,520)
  tile(gc,s,field,p,20,47,376)
  gc.fillStyle=ink;gc.font='bold 15px serif';gc.fillText('潮 生　　TURBULENCE ATELIER',20,26)

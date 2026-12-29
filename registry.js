@@ -16,7 +16,9 @@ const systems=[
  {id:'science',alias:'弦月',name:'数学与物理',color:'#bd9afe',shape:'crescent',x:-290,y:164,tilt:.42,works:[
   {id:'gravity-slingshot',title:'引力弹弓 · 星港速递',description:'驾驶快递飞船借力绕星，收集星尘，沿航迹测量引力。',type:'page',src:'gravity-slingshot/index.html',x:176,y:124,ink:'#82ffe1',shade:'#5331a1',ring:-.62}
  ]},
- {id:'simulation',alias:'镜像',name:'仿真模拟与数字孪生',color:'#ff8fae',shape:'binary',x:290,y:164,tilt:-.22,works:[]}
+ {id:'simulation',alias:'镜像',name:'仿真模拟与数字孪生',color:'#ff8fae',shape:'binary',x:290,y:164,tilt:-.22,works:[
+  {id:'ocean-forecast',title:'预见海洋 · 双生流场',description:'从同一片海出发，对照神经算子和数值积分的未来。',type:'page',src:'ocean-forecast/index.html',x:177,y:125,ink:'#67ffe2',shade:'#88425d',ring:-.46}
+ ]}
 ]
 const modules=new Map()
 const catalog=new Map()

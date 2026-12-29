@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; media-src blob:; worker-src blob:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>潮生 · 流场画室</title><link rel="stylesheet" href="style.css">
 </head><body data-room="studio" data-stage="1">
 <section id="coach" aria-label="互动引导" hidden>
@@ -68,7 +68,7 @@
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="dialoghead"><strong id="sheetTitle"></strong><button id="close" aria-label="关闭">×</button></div><div id="inside"></div></dialog>
 
 <div id="toast" role="status" hidden></div>
-<script src="core.js"></script><script src="print.js"></script><script src="science.js"></script><script src="export.js"></script><script src="plates.js"></script><script src="exhibit.js"></script><script src="atlas.js"></script><script src="observations.js"></script><script src="space.js"></script><script src="formula.js"></script><script src="app.js"></script><script src="guide.js"></script>
+<script src="core.js"></script><script src="print.js"></script><script src="science.js"></script><script src="export.js?v=8"></script><script src="plates.js"></script><script src="exhibit.js"></script><script src="atlas.js"></script><script src="observations.js"></script><script src="space.js"></script><script src="formula.js"></script><script src="app.js"></script><script src="guide.js"></script>
 <script src="flow.js"></script><script src="bridge.js"></script><script src="pilot.js"></script><dialog id="ask" aria-labelledby="askTitle">
 <div class="dialoghead"><strong id="askTitle">问问潮生　·　离线帮助</strong><button id="closeAsk" aria-label="关闭问答" autofocus>×</button></div>
 <div class="askBody">
@@ -76,4 +76,4 @@
 <div class="askRow"><input id="query" aria-label="输入关于潮生的问题" placeholder="例如 E(5) 是什么？" maxlength="160" autocomplete="off" autocorrect="off" spellcheck="false"><button id="sendAsk" class="ink">提问</button><button id="emptyAsk" class="plain">清空</button></div>
 <section id="answer" aria-live="polite" hidden><h3 id="subject"></h3><div id="brief"></div><details id="deeper"><summary>展开公式与细节</summary><div id="mathHelp"></div></details><button id="jumpGraph" class="plain" hidden>定位波数滑杆 ↓</button></section>
 <aside hidden id="issue"><a target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">到 GitHub 提 Issue ↗</a><p>Issue 公开可见。请自行登录提交，只描述页面和问题。不要粘贴隐私、密钥、个人文件或不想公开的实验记录。链接不会附带提问或实验数据。</p></aside><div id="hints"></div><p>只回答本作品的问题，不联网。请勿填写私人信息。</p>
-</div></dialog><script src="ask.js"></script></body></html>
+</div></dialog><script src="ask.js"></script><script src="link.js"></script></body></html>
