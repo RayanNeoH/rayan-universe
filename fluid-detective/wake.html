@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>圆柱尾流 · 流体侦探</title><link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="wake.css">
+<div class="journey"><a href="../index.html">← 回宇宙</a><a href="https://github.com/RayanNeoH/rayan-universe/tree/main/source/fluid-detective" rel="noopener noreferrer" target="_blank">源码 / 复现实验 ↗</a></div>
+<header><h1>流体侦探</h1><small>FIELD NOTES　 /　02</small><button id="help">？ 重学</button></header>
+<nav><a id="one" href="index.html">01　追踪陡波</a><b>02　圆柱尾流</b></nav>
+<section id="intro"><h2>只知道几处流速，能补全尾流吗？</h2>
+<p>水流绕过圆柱，旋涡在背后交替脱落。两张网络拿到相同的 1,530 个速度观测，只有一张还要遵守流体方程。</p>
+<svg viewBox="0 0 344 78" role="img" aria-label="几何示意，来流向右，圆柱在重建窗口上游"><path d="M3 39h27l-6 -4m6 4-6 4" stroke="#173a45" fill="none"/><circle cx="51" cy="39" r="16" fill="#173a45"/><rect x="83" y="4" width="256" height="69" fill="none" stroke="#367980" stroke-dasharray="4 3"/><path d="M66 28Q98 8 144 39T225 39T315 39" stroke="#b53c21" fill="none"/><path d="M66 50Q98 70 144 39T225 39T315 39" stroke="#147784" fill="none"/><text x="4" y="20">来流</text><text x="32" y="73">圆柱</text><text x="133" y="18">下游重建窗口 · 示意</text></svg>
+<p>Re = 100　·　已知几何与时间范围。试着用方程反推黏性 ν，再看两者在哪里分歧最大。</p>
+<button id="enter">进入下游窗口 ↓</button></section>
+<div id="bench">
+<div id="modes"><button id="trainTab"><b>① 模型怎么学</b>训练迭代 n</button><button id="flowTab"><b>② 流体怎么动</b>物理时间 t</button></div>
+<aside id="coach"><b id="progress"></b><span id="hint"></span><button id="skip">跳过</button></aside>
+<div class="panel"><div id="readout"></div><div id="controls"><button id="play"></button><button id="prev" aria-label="前一帧">◀</button><button id="next" aria-label="后一帧">▶</button><input type="range" id="scrub" min="0" aria-label="当前进度"></div>
+<div id="explain"></div></div>
+<div id="vars"><button id="speed">流速</button><button id="curl">涡度</button><button id="pressure">相对压力</button><button id="gap">模型差异</button></div>
+<div class="axis">x 位置 1 → 8　·　y −2 ↑ 2　·　无量纲</div>
+<div id="maps"><div><b id="leftTitle"></b><canvas id="left" width="584" height="328" tabindex="0" aria-label="点选探针或按方向键"></canvas></div><div id="rightBox"><b>物理约束 · PINN</b><canvas id="right" width="584" height="328" tabindex="0" aria-label="点选探针或按方向键"></canvas></div></div>
+<div id="keyBar"></div><div id="scale"></div><div id="reading"></div>
+<section id="history"><h3>追踪未知黏性 ν</h3><div id="nu"></div><canvas id="trend" width="800" height="132"></canvas>
+<div>13 个存档，按保存顺序排列。虚线为 1/Re = 0.01。</div><div id="loss"></div></section>
+<details><summary>两种网络、控制方程和验证</summary>
+<p>下游时空重建，非未来外推。两套相同初始化的全连接 MLP，((x−4.5)/2, y, t−1) → 4 × 36 个 tanh 隐藏单元 → (u,v,p)，各 4,251 个参数。仅 PINN 另学习 ν ∈ [0,0.1]，初值 0.025。速度基线不监督压力，不展示其 p 或 ν。</p>
+<p>V=(u,v)，R=Vₜ+(V·∇)V+∇p−νΔV。连续性要求 ∇·V=0。数据损失 Lᴅ=平均 ‖V−V观测‖²，物理损失 Lᴘ=平均 (‖R‖²+(∇·V)²)，均在训练观测处计算。基线最小化 Lᴅ，PINN 最小化 Lᴅ+0.2Lᴘ。L-BFGS-B 优化 3000 次。</p>
+<p>17 个时刻各 90 点。留出 t=0.3、0.8、1.3、1.8 四帧的速度相对 L² 为纯数据 0.830%、PINN 0.767%。其余帧未测位置分别为 1.057%、1.093%。这些是原实验汇总值，页面不加载参考场。不同划分下优劣有变化。</p>
+<p>公开版用训练权重在自建 73×41 网格现场推理。训练为回放，探针只读模型输出。没有外部观测点、原值或逐点真值误差。</p>
+<a href="https://doi.org/10.1016/j.jcp.2018.10.045" rel="noreferrer">Raissi 等 · JCP 2019</a> · <a href="https://maziarraissi.github.io/PINNs/" rel="noreferrer">原研究</a> · <a href="NOTICE.txt">许可说明</a></details>
+<footer>流体侦探　/　仅本页计算　·　刷新后重置</footer></div>
+<script src="networks.js"></script><script src="infer.js"></script></html>

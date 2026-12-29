@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>流体侦探 · 让 AI 推断看不见的流场</title><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>流体侦探 · 让 AI 推断看不见的流场</title><link rel="stylesheet" href="style.css?v=9">
 <div class="journey"><a id="returnHome" href="../index.html">← 回宇宙</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/RayanNeoH/rayan-universe/tree/main/source/fluid-detective">源码 / 复现实验 ↗</a></div><header><h1><svg width="48" height="36" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 10Q10 10 16 5T32 6T48 10 M0 18C16 18 14 10 23 10A8 8 0 1 1 16 22Q10 26 0 26 M20 18A4 4 0 1 0 24 14 M34 14Q36 18 48 18 M8 33Q14 30 20 31T36 28T48 26"/></svg>流体侦探</h1><small>FIELD NOTES　/　机器学习手记</small><button id="help">？ 重学</button></header>
-<nav><button id="one">01　追踪陡波</button></nav>
+<nav><button id="one">01　追踪陡波</button><a id="two" href="wake.html">02　圆柱尾流 ↗</a></nav>
 <section id="mission">
 <div class="tag">FIELD BRIEF　/　实验任务 <button id="pass">跳过简介</button></div>
 <h2 id="question"></h2><p id="intro"></p>
@@ -46,5 +46,5 @@
 <div id="profile"><h3>当前速度剖面 · 无量纲</h3><div class="swatch">━ 数值参考　 <b>┅ 最终 PINN</b></div><canvas id="curve" width="850" height="380"></canvas></div>
 <div id="current"></div><p id="context"></p>
 <details id="mapToggle"><summary>在时空图上看当前时刻</summary><canvas width="660" height="332" id="strip"></canvas><p>最终模型 · x 从 −1 到 1，t 从 0 向下到 1。白线标出当前时刻。青色负向，橙色正向，色标 ±1.1。</p></details>
-<details><summary>模型与方程</summary><div id="physMath"></div></details></section></div><details><summary>来源与扩展</summary>本页为 Burgers 实验。圆柱尾流仅供本地研究，数据许可待核。<a target="_blank" rel="noopener noreferrer" href="https://github.com/RayanNeoH/rayan-universe/tree/main/source/fluid-detective">训练与验证 ↗</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/maziarraissi/PINNs">原研究代码 ↗</a></details>
+<details><summary>模型与方程</summary><div id="physMath"></div></details></section></div><details><summary>来源与扩展</summary>尾流页只加载模型参数与训练摘要，不含外部参考场。<a target="_blank" rel="noopener noreferrer" href="https://github.com/RayanNeoH/rayan-universe/tree/main/source/fluid-detective">训练与验证 ↗</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/maziarraissi/PINNs">原研究代码 ↗</a></details>
 <script src="front.js"></script><script src="app.js"></script></html>

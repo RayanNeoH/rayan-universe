@@ -1,5 +1,5 @@
 # Rayan’s Universe · 源码与复现实验
-v7 在以下公开基线上新增三个实验与复算代码 ·  [4fd5bf9](https://github.com/RayanNeoH/rayan-universe/tree/4fd5bf98c6a70bb175633ce9c38c3709052b2b7b)。下列前四项直接复用仓库已有页面、数值核心和资源。另三项是独立实验的源程序（流体侦探公开交互限 Burgers），页面模板需要在本地工作副本中恢复文件名。本站与源码目录无需后台或账户。
+v7 在以下公开基线上新增三个实验与复算代码 ·  [4fd5bf9](https://github.com/RayanNeoH/rayan-universe/tree/4fd5bf98c6a70bb175633ce9c38c3709052b2b7b)。下列前四项直接复用仓库已有页面、数值核心和资源。另三项是独立实验的源程序（流体侦探含 Burgers 和圆柱模型推理），页面模板需要在本地工作副本中恢复文件名。本站与源码目录无需后台或账户。
  
 |项目|阅读入口|内容|
 |---|---|---|
