@@ -63,6 +63,7 @@ function drawLesson(){
  let msg=wrong?'观察反例 · '+row[4]:n?list[n-1][3]:''
  $('room').innerHTML='<div class="rail">'+names.map((s,k)=>'<button id="ch'+k+'" aria-label="第'+(k+1)+'章 '+s+'" aria-current="'+(i===k)+'">'+(finished.has(k)?'✓ ':k+1+' ')+s+'</button>').join('')+'</div><div class="breadcrumb">第 '+(i+1)+'/12 章　·　第 '+Math.min(n+1,list.length)+'/'+list.length+' 步　·　'+names[i]+' '+(end?'✓ 已完成':'')+'</div><h1>'+(i===0&&n===0?'造出你的第一颗芯片':d[0])+'</h1><p class="why">'+d[1]+'</p><div class="bench"><div class="instrument"><div class="serial">SILICON FILES　 /　'+names[i]+'　·　教学示意</div><div id="drawing">'+scene(i,j,wrong&&!backView)+'</div><div class="material" id="material">'+(backView?'本章开始时':wrong?'反例预演，样片未损坏':n?'已操作 · '+list[n-1][1]:'起点 · '+d[2])+'</div><div class="caption">'+caption[i]+'</div><div id="try"></div></div><div class="work"><div id="response" role="status">'+msg+'</div><h2>'+(end?(i===11?'接下来，为什么一片晶圆会有好坏之分？':syllabus[i+1][1]):row[0])+'</h2><div class="commands">'+controls+'</div><div class="minor">'+(end?'':btn('show','我不懂，带我做'))+btn('again','重做本章')+(n?btn('before',backView?'看操作后':'对比起点'):'')+'</div><div id="advice"></div></div></div><div class="under"><details><summary>'+d[3]+' · 点开看白话解释</summary>'+d[4]+'</details><details><summary>物理含义、简化和来源</summary>'+d[5]+'<p>这是传统平面 nMOS 教学片段，先用外接上拉电阻演示逻辑。工艺会循环，顺序随器件变化。</p>'+source(i)+'</details></div><div class="minor">'+(i?btn('prevLesson','← 上一章'):'')+btn('skipLesson','跳过本章')+btn('quiet',hints?'关闭高亮':'开启高亮')+'</div>'
  adjust(i,n)
+ if(i===8)$('room').querySelector('h1').insertAdjacentHTML('afterend','<a class="toLight" id="toCMP" href="../cmp-lab/index.html">亲手试抛光 · 硅上之流 →</a>')
  if(i===5)$('room').querySelector('h1').insertAdjacentHTML('afterend','<a class="toLight" id="toLight" href="../lithography-lab/index.html">动手试光刻 · 以光刻芯 →</a>')
  names.forEach((_,k)=>bind('ch'+k,()=>visit(k)))
  let active=end?'nextLesson':'apply'
@@ -106,5 +107,5 @@ function briefing(i=view){
 }
 bind('brief',()=>briefing())
 
-function route(){if(location.hash==='#chapter6')chapter=5;let i=['#fab','#lab','#cases'].indexOf(location.hash);if(i<0)home();else enterLab(i)}
+function route(){if(location.hash==='#chapter9')chapter=8;else if(location.hash==='#chapter6')chapter=5;let i=['#fab','#lab','#cases'].indexOf(location.hash);if(i<0)home();else enterLab(i)}
 window.onhashchange=route;route()
