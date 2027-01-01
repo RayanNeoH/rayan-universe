@@ -2,7 +2,9 @@
 const systems=[
  {id:'tech',alias:'硅谷',name:'计算机与电子科技',color:'#69e9ff',shape:'lattice',x:-398,y:-164,tilt:-.32,works:[
   {id:'mnist-ink',title:'墨迹 · AI 眼中的数字',description:'写一位数字，比较两种神经网络。',type:'page',src:'mnist-ink/index.html',x:-198,y:116,ink:'#f4b888',shade:'#723d57',ring:-.42},
-  {id:'neural-garden',title:'神经园丁 · 训练大脑',description:'种下两种花，教神经网络为它们分界。',type:'page',src:'neural-garden/index.html',x:194,y:166,ink:'#96f7bb',shade:'#216451',ring:.32}
+  {id:'neural-garden',title:'神经园丁 · 训练大脑',description:'种下两种花，教神经网络为它们分界。',type:'page',src:'neural-garden/index.html',x:194,y:166,ink:'#96f7bb',shade:'#216451',ring:.32},
+  {id:'wafer-detective',title:'硅晶侦探 · 晶圆良率实验室',description:'从开关到封装，跟着十二章造芯课测晶圆、算良率、查异常。',type:'page',src:'wafer-detective/index.html',x:-205,y:-140,ink:'#ffc892',shade:'#94483f',ring:.58},
+  {id:'lithography-lab',title:'以光刻芯 · 纳米光刻实验室',description:'分开两条光带，调焦、对准，再修正自己的纳米线路。',type:'page',src:'lithography-lab/index.html',x:198,y:-130,ink:'#c1adff',shade:'#413698',ring:-.54}
  ]},
  {id:'ideas',alias:'曙光',name:'创意想象',color:'#ffbd78',shape:'sun',x:0,y:-260,tilt:.14,works:[
   {id:'future-star',title:'给未来的自己发射一颗星',type:'page',src:'future-star/index.html',x:181,y:110}
