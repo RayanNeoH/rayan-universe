@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://rayan-universe.goatcounter.com/count; base-uri 'none'; form-action 'none'">
 <title>圆柱尾流 · 流体侦探</title><link rel="stylesheet" href="style.css?v=9"><link rel="stylesheet" href="wake.css">
 <div class="journey"><a href="../index.html">← 回宇宙</a><a href="https://github.com/RayanNeoH/rayan-universe/tree/main/source/fluid-detective" rel="noopener noreferrer" target="_blank">源码 / 复现实验 ↗</a></div>
 <header><h1>流体侦探</h1><small>FIELD NOTES　 /　02</small><button id="help">？ 重学</button></header>
@@ -25,5 +25,5 @@
 <p>17 个时刻各 90 点。留出 t=0.3、0.8、1.3、1.8 四帧的速度相对 L² 为纯数据 0.830%、PINN 0.767%。其余帧未测位置分别为 1.057%、1.093%。这些是原实验汇总值，页面不加载参考场。不同划分下优劣有变化。</p>
 <p>公开版用训练权重在自建 73×41 网格现场推理。训练为回放，探针只读模型输出。没有外部观测点、原值或逐点真值误差。</p>
 <a href="https://doi.org/10.1016/j.jcp.2018.10.045" rel="noreferrer">Raissi 等 · JCP 2019</a> · <a href="https://maziarraissi.github.io/PINNs/" rel="noreferrer">原研究</a> · <a href="NOTICE.txt">许可说明</a></details>
-<footer>流体侦探　/　仅本页计算　·　刷新后重置</footer></div>
-<script src="networks.js"></script><script src="infer.js"></script></html>
+<footer>流体侦探　/　仅本页计算　·　刷新后重置　<a class="sitePrivacy" target="_blank" rel="noopener noreferrer" href="../privacy.html">隐私</a></footer></div>
+<link rel="stylesheet" href="../notice.css"><script defer src="../visit.js"></script><script src="networks.js"></script><script src="infer.js"></script></html>

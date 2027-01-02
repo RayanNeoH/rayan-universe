@@ -16,11 +16,24 @@ function dictionary(){
 }
 bind('terms',dictionary);bind('dict',dictionary)
 function directory(){
- showInfo('<h2>工厂地图 · 已完成 '+finished.size+'/12</h2><p>可以单独体验任一章。跳章时从示范样片开始，完成记录只留在本页。</p>'+names.map((s,i)=>btn('part'+i,(finished.has(i)?'✓ ':'')+(i+1)+' · '+syllabus[i][0])).join(''))
+ showInfo('<h2>工厂地图 · 已完成 '+finished.size+'/12</h2><p>可以单独体验任一章。跳章时从示范样片开始，'+Chip.note()+' 重做本章不撤销已完成记录。</p>'+names.map((s,i)=>btn('part'+i,(finished.has(i)?'✓ ':'')+(i+1)+' · '+syllabus[i][0])).join(''))
  names.forEach((_,i)=>bind('part'+i,()=>{$('sheet').close();visit(i)}))
 }
 bind('atlas',directory)
-function visit(i){chapter=i;wrong=false;backView=false;drawLesson();scrollTo(0,0)}
+function restoreRoute(){
+ const saved=Chip.read()
+ for(const n of Chip.nodes){steps[n.i]=saved.at[n.id]||0;if(saved.done.includes(n.id))finished.add(n.i);else finished.delete(n.i)}
+}
+restoreRoute()
+const directStart=!location.hash
+if(directStart)steps[0]=0
+function visit(i){
+ chapter=i
+ if(location.protocol!=='file:'){
+  try{history.replaceState(null,'','#chapter'+(i+1))}catch{}
+  if(!opening)Chip.save(i,steps[i],false)
+ }
+ wrong=false;backView=false;drawLesson();scrollTo(0,0)}
 function source(i){return [...new Set([i<2?3:i===10?2:i===2||i===11?0:1,0])].map(j=>'<a target="_blank" rel="noreferrer" href="'+refs[j][1]+'">'+refs[j][0]+' ↗</a>').join(' · ')}
 const caption=[
  '铜线传电，玻璃阻断电流。试着把同一路径接通和断开。',
@@ -57,28 +70,28 @@ function adjust(i,n){
 }
 
 function drawLesson(){
+ $('memo').textContent=Chip.note()
  const fromKey=document.activeElement?.closest('#room')&&document.activeElement.matches(':focus-visible');let i=chapter,d=syllabus[i],n=steps[i],list=d[6],end=n===list.length,row=list[Math.min(n,list.length-1)],j=backView?0:n
  let controls=end?btn('nextLesson',i===11?'去测一片晶圆 →':'下一章 · '+names[i+1]+' →','main'):btn('apply',row[1],'main')+btn('alternative',row[2])
  if(!hints&&(i+n)%2&&!end)controls=btn('alternative',row[2])+btn('apply',row[1],'main')
  let msg=wrong?'观察反例 · '+row[4]:n?list[n-1][3]:''
  $('room').innerHTML='<div class="rail">'+names.map((s,k)=>'<button id="ch'+k+'" aria-label="第'+(k+1)+'章 '+s+'" aria-current="'+(i===k)+'">'+(finished.has(k)?'✓ ':k+1+' ')+s+'</button>').join('')+'</div><div class="breadcrumb">第 '+(i+1)+'/12 章　·　第 '+Math.min(n+1,list.length)+'/'+list.length+' 步　·　'+names[i]+' '+(end?'✓ 已完成':'')+'</div><h1>'+(i===0&&n===0?'造出你的第一颗芯片':d[0])+'</h1><p class="why">'+d[1]+'</p><div class="bench"><div class="instrument"><div class="serial">SILICON FILES　 /　'+names[i]+'　·　教学示意</div><div id="drawing">'+scene(i,j,wrong&&!backView)+'</div><div class="material" id="material">'+(backView?'本章开始时':wrong?'反例预演，样片未损坏':n?'已操作 · '+list[n-1][1]:'起点 · '+d[2])+'</div><div class="caption">'+caption[i]+'</div><div id="try"></div></div><div class="work"><div id="response" role="status">'+msg+'</div><h2>'+(end?(i===11?'接下来，为什么一片晶圆会有好坏之分？':syllabus[i+1][1]):row[0])+'</h2><div class="commands">'+controls+'</div><div class="minor">'+(end?'':btn('show','我不懂，带我做'))+btn('again','重做本章')+(n?btn('before',backView?'看操作后':'对比起点'):'')+'</div><div id="advice"></div></div></div><div class="under"><details><summary>'+d[3]+' · 点开看白话解释</summary>'+d[4]+'</details><details><summary>物理含义、简化和来源</summary>'+d[5]+'<p>这是传统平面 nMOS 教学片段，先用外接上拉电阻演示逻辑。工艺会循环，顺序随器件变化。</p>'+source(i)+'</details></div><div class="minor">'+(i?btn('prevLesson','← 上一章'):'')+btn('skipLesson','跳过本章')+btn('quiet',hints?'关闭高亮':'开启高亮')+'</div>'
  adjust(i,n)
- if(i===8)$('room').querySelector('h1').insertAdjacentHTML('afterend','<a class="toLight" id="toCMP" href="../cmp-lab/index.html">亲手试抛光 · 硅上之流 →</a>')
- if(i===5)$('room').querySelector('h1').insertAdjacentHTML('afterend','<a class="toLight" id="toLight" href="../lithography-lab/index.html">动手试光刻 · 以光刻芯 →</a>')
- names.forEach((_,k)=>bind('ch'+k,()=>visit(k)))
+ Chip.invitation(i)
+  names.forEach((_,k)=>bind('ch'+k,()=>visit(k)))
  let active=end?'nextLesson':'apply'
  if(hints)$(active).classList.add('target');else if(!end)$('apply').classList.remove('main')
  if(wrong)$('response').classList.add('trouble')
  if(backView){$('response').textContent='正在对比本章起点。点「看操作后」返回。';$('before').classList.add('target')}
  if(end)bind('nextLesson',()=>i===11?enterLab(0):visit(i+1))
  else{
- bind('apply',()=>{wrong=backView=false;steps[i]++;if(steps[i]===list.length)finished.add(i);drawLesson()})
+ bind('apply',()=>{wrong=backView=false;steps[i]++;if(steps[i]===list.length)finished.add(i);Chip.save(i,steps[i],steps[i]===list.length);drawLesson()})
  bind('alternative',()=>{wrong=true;backView=false;drawLesson()})
  bind('show',()=>{$('advice').textContent=d[4]+' 所以请点「'+row[1]+'」。';$('advice').scrollIntoView({block:'nearest'});$('apply').classList.add('target')})
  }
  if(n)bind('before',()=>{backView=!backView;drawLesson()})
  if(i)bind('prevLesson',()=>visit(i-1))
- bind('again',()=>{steps[i]=0;visit(i)})
+ bind('again',()=>{steps[i]=0;Chip.save(i,0,false);visit(i)})
  bind('skipLesson',()=>i===11?enterLab(0):visit(i+1))
  bind('quiet',()=>{hints=!hints;drawLesson()})
  if(fromKey)$(active).focus({preventScroll:true})
@@ -87,7 +100,7 @@ function drawLesson(){
 function enterLab(i){$('legacy').hidden=false;$('room').hidden=true;document.querySelector('.mast').hidden=true;openView(i);scrollTo(0,0)}
 function home(){document.querySelector('.mast').hidden=false;$('room').hidden=false;$('legacy').hidden=true;visit(chapter)}
 bind('home',home)
-bind('free',()=>{showInfo('<h2>选择课后实验</h2><p>随时回课程，已完成的步骤会保留到刷新为止。</p>'+tabs.map((s,i)=>btn('lab'+i,s+' →')).join(''));tabs.forEach((_,i)=>bind('lab'+i,()=>{$('sheet').close();enterLab(i)}))})
+bind('free',()=>{showInfo('<h2>选择课后实验</h2><p>随时回课程。'+Chip.note()+'</p>'+tabs.map((s,i)=>btn('lab'+i,s+' →')).join(''));tabs.forEach((_,i)=>bind('lab'+i,()=>{$('sheet').close();enterLab(i)}))})
 function briefing(i=view){
  const title=['先弄清楚一格代表什么','为什么大芯片更容易遇到缺陷？','先找证据，再决定是否调整'][i]
  const body=[
@@ -107,5 +120,9 @@ function briefing(i=view){
 }
 bind('brief',()=>briefing())
 
-function route(){if(location.hash==='#chapter9')chapter=8;else if(location.hash==='#chapter6')chapter=5;let i=['#fab','#lab','#cases'].indexOf(location.hash);if(i<0)home();else enterLab(i)}
-window.onhashchange=route;route()
+function route(){const m=/^#chapter([1-9]|1[0-2])$/.exec(location.hash);if(m)chapter=+m[1]-1;let i=['#fab','#lab','#cases'].indexOf(location.hash);if(i<0)home();else enterLab(i)}
+let opening=directStart
+window.onhashchange=route;route();opening=false
+function syncRoute(){if(!Chip.available())return;restoreRoute();if($('legacy').hidden)drawLesson()}
+window.addEventListener('pageshow',e=>{if(e.persisted)syncRoute()})
+window.addEventListener('storage',e=>{if(e.key===Chip.key)syncRoute()})

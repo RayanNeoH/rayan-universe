@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src https://rayan-universe.goatcounter.com/count; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Rayan’s Universe · 深空漫游</title>
 <link rel="stylesheet" href="style.css">
-<style>.src a,nav a{color:#a7dfef;font-size:14px;text-decoration:none}.src{padding:9px 0}nav .orbitLink{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px}nav .orbitLink a{padding:12px 2px}nav .orbitLink button{font-size:14px;line-height:1.35;min-width:0}nav a:hover,.src a:hover{text-decoration:underline}.sourceIndex{pointer-events:auto;display:inline-block;font:14px/2 system-ui;text-decoration:none;color:#bddded}body:has(#local:not([hidden])) .sourceIndex{display:none}@media(max-height:520px){.sourceIndex{display:none}}</style></head>
+<style>.src a,nav a{color:#a7dfef;font-size:14px;text-decoration:none}.src{padding:9px 0}nav .orbitLink{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px}nav .orbitLink a{padding:12px 2px}nav .orbitLink button{font-size:14px;line-height:1.35;min-width:0}nav a:hover,.src a:hover{text-decoration:underline}.sourceIndex{pointer-events:auto;display:inline-block;font:14px/2 system-ui;text-decoration:none;color:#bddded}body:has(#local:not([hidden])) .sourceIndex{display:none}@media(max-height:520px){.sourceIndex{display:none}}#chipPath{pointer-events:auto;text-decoration:none;font:bold 16px/1.3 system-ui;color:#0b2537;background:#98efe3;padding:10px 14px;border-radius:24px}#chipPath[hidden]{display:none}#chipPath:focus-visible{outline:3px solid #ffae83}#local:has(#chipPath:not([hidden])) #theme{display:none}@media(max-width:400px){#chipPath{font-size:15px;padding:11px}} </style></head>
 <body>
 <canvas id="space" tabindex="0" aria-label="深空漫游。方向键驾驶，M 打开星图，数字键选择星系，Esc 返航。"></canvas>
 <header>
-<div><small>✧　RAYAN NEO　 /　DEEP SPACE</small><h1>Rayan’s Universe</h1><a class="sourceIndex" href="https://github.com/RayanNeoH/rayan-universe/tree/main/source" target="_blank" rel="noopener noreferrer">源码 / 复现实验 ↗</a></div>
+<div><small>✧　RAYAN NEO　 /　DEEP SPACE</small><h1>Rayan’s Universe</h1><a class="sourceIndex" href="https://github.com/RayanNeoH/rayan-universe/tree/main/source" target="_blank" rel="noopener noreferrer">源码 / 复现实验 ↗</a> <a class="sitePrivacy sourceIndex" target="_blank" rel="noopener noreferrer" href="privacy.html">隐私</a></div>
 <div class="actions"><button id="help" aria-label="驾驶指南">?</button><button id="chart">✧　星图 <kbd>M</kbd></button></div>
 </header>
-<div id="local" hidden><button id="back">← 返航</button><span id="theme"></span></div>
+<div id="local" hidden><button id="back">← 返航</button><span id="theme"></span><a id="chipPath" href="learn/index.html" hidden>从零学造芯片 →</a></div>
 <button id="radar" hidden aria-label="轨道雷达，前往下一个未扫描区域"><canvas></canvas></button>
 <div id="hud" hidden><strong></strong><span></span></div>
 <div id="notice" role="status"></div>
@@ -28,9 +28,9 @@
 <div class="src"><a target="_blank" rel="noopener noreferrer" href="https://github.com/RayanNeoH/rayan-universe/tree/main/source">源码 / 复现实验 ↗</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/RayanNeoH/rayan-universe/tree/main/source/universe">星舰 ↗</a></div><small id="progress"></small><canvas id="map" aria-label="星系位置，下方提供等效按钮"></canvas><nav></nav></dialog>
 <dialog id="manual"><div class="title"><h2>驾驶指南</h2><button aria-label="关闭" data-close>×</button></div>
 <p>拖动摇杆、按方向键或 WASD 驾驶。点空白处定向飞行，手动转向可接管。按住 Shift 加速，空格刹车。</p>
-<p>点击星系、按 1–5 或在星图选址跃迁。E 进入最近星系。进入后扫描空轨道。点击左侧雷达自动前往下一个未扫描区域，到达后按 Q 扫描。点星图中的作品名可直接进入，也可在星系中点击行星或按 E 飞往作品。</p>
+<div class="src"><a class="sitePrivacy" target="_blank" rel="noopener noreferrer" href="privacy.html">访问统计与隐私</a></div><p>点击星系、按 1–5 或在星图选址跃迁。E 进入最近星系。进入后扫描空轨道。点击左侧雷达自动前往下一个未扫描区域，到达后按 Q 扫描。点星图中的作品名可直接进入，也可在星系中点击行星或按 E 飞往作品。</p>
 <p>滚轮或 ＋ / − 调整镜头，◎ 或 R 回到中心。Q 扫描，M 星图，Esc 取消航行或返航。</p>
 <button id="motion" aria-pressed="false"></button></dialog>
 <dialog id="work"><div class="title"><h2></h2><button aria-label="关闭" data-close>×</button></div><section></section></dialog>
-<script src="registry.js?v=8"></script><script src="render.js"></script><script src="app.js?v=7"></script>
+<link rel="stylesheet" href="notice.css"><script defer src="visit.js"></script><script src="registry.js?v=8"></script><script src="render.js"></script><script src="app.js?v=7"></script>
 </body></html>

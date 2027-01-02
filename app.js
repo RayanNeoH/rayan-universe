@@ -137,7 +137,7 @@ function switchArea(){
  if(local)visited.add(local.id)
  Object.assign(ship,local?{x:0,y:285}:home,{vx:0,vy:0,angle:0})
  zoom=desired=local?1:lastZoom;radar.hidden=$('#hud').hidden=!local;pulse=null;target=null
- $('#local').hidden=!local
+ $('#local').hidden=!local;$('#chipPath').hidden=local?.id!=='tech'
  $('h1').textContent=local?local.alias+' 星系':'Rayan’s Universe'
  $('#theme').textContent=local?.name||''
  document.body.style.setProperty('--tone',local?.color||'#90e6ff')
@@ -306,7 +306,10 @@ function paint(t){
  planet.addColorStop(.76,p.shade||'#cc6c78');planet.addColorStop(1,'#442146')
  g.fillStyle=planet;g.beginPath();g.arc(0,0,16,0,tau);g.fill()
  g.strokeStyle=p.ink||'#ffdfb5';g.lineWidth=1.5;g.beginPath();g.ellipse(0,0,26,7,0,-.55,3.7);g.stroke();g.restore()
- label(clamp(x,86,W-86),y+39,p.title,'white',W<500?12:14)
+ if(W<500&&local?.id==='tech'){
+   const parts=p.title.split(' · ')
+   parts.forEach((v,j)=>label(clamp(x,57,W-57),y+36+15*j,v,'white',12))
+  }else label(clamp(x,86,W-86),y+39,p.title,'white',W<500?12:14)
  }
  if(pulse&&!reduced&&now-pulse.start<2){
  const [x,y]=position(pulse)
